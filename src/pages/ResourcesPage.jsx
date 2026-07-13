@@ -7,6 +7,7 @@ import ResourceCard from '../components/ResourceCard.jsx';
 import SearchBar from '../components/SearchBar.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import { resourceCategories, resources } from '../data/resources.js';
+import PageMeta from '../components/PageMeta.jsx';
 
 export default function ResourcesPage() {
   const [searchParams] = useSearchParams();
@@ -24,6 +25,7 @@ export default function ResourcesPage() {
 
   return (
     <div className="page-shell">
+      <PageMeta title="자료실" />
       <SectionTitle
         eyebrow="Resources"
         title="자료실"

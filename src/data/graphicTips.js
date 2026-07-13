@@ -1,3 +1,5 @@
+import { graphicTipAdditions } from './graphicTipAdditions.js';
+
 // Graphic tip data schema:
 // id is used in /tips/:id. Keep steps/mistakes short so cards stay readable.
 export const graphicCategories = [
@@ -427,6 +429,8 @@ export const graphicTips = [
     featured: true,
   }),
 ];
+
+graphicTips.push(...graphicTipAdditions);
 
 graphicTips.push(
   tip({

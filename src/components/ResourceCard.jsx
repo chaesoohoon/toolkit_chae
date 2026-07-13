@@ -1,6 +1,8 @@
 import { Download } from 'lucide-react';
 import Badge from './Badge.jsx';
 import CopyButton from './CopyButton.jsx';
+import StatusActions from './StatusActions.jsx';
+import { Link } from 'react-router-dom';
 
 export default function ResourceCard({ resource }) {
   const downloadTemplate = () => {
@@ -43,15 +45,16 @@ export default function ResourceCard({ resource }) {
           <Badge key={tag}>{tag}</Badge>
         ))}
       </div>
+      <StatusActions contentKey={'자료실:' + resource.id} compact allowComplete={false} />
       <div className="mt-5 grid gap-2 sm:grid-cols-3">
         <CopyButton text={resource.template} className="btn-primary" />
         <button className="btn-outline" type="button" onClick={downloadTemplate}>
           <Download className="h-4 w-4" />
           다운로드
         </button>
-        <a className="btn-outline" href="/sites">
+        <Link className="btn-outline" to="/sites">
           관련 사이트
-        </a>
+        </Link>
       </div>
     </article>
   );

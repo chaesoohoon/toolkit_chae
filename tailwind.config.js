@@ -4,15 +4,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        base: '#0B0F19',
-        panel: '#111827',
-        card: '#151B2D',
-        cyan: '#6EE7F9',
+        base: '#07101C',
+        panel: '#0C1726',
+        card: '#111D2E',
+        cyan: '#60A5FA',
         violet: '#A78BFA',
-        lime: '#D9FF5A',
-        muted: '#94A3B8',
-        danger: '#FB7185',
-        success: '#34D399',
+        lime: '#5EEAD4',
+        mint: '#5EEAD4',
+        muted: '#9AA9BC',
+        danger: '#FDA4AF',
+        success: '#6EE7B7',
       },
       fontFamily: {
         sans: [
@@ -24,8 +25,8 @@ export default {
         ],
       },
       boxShadow: {
-        glow: '0 0 28px rgba(110, 231, 249, 0.16)',
-        violet: '0 0 26px rgba(167, 139, 250, 0.14)',
+        glow: '0 12px 32px rgba(2, 8, 23, 0.28)',
+        violet: '0 16px 40px rgba(2, 8, 23, 0.32)',
       },
     },
   },

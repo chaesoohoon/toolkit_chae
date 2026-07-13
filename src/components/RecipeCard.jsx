@@ -1,6 +1,7 @@
 import { ArrowRight, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Badge, { DifficultyBadge } from './Badge.jsx';
+import StatusActions from './StatusActions.jsx';
 
 export default function RecipeCard({ recipe }) {
   return (
@@ -26,8 +27,8 @@ export default function RecipeCard({ recipe }) {
       </div>
       <p className="text-sm leading-6 text-slate-300">{recipe.summary}</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        {recipe.tools.map((tool) => (
-          <Badge key={tool} variant="violet">
+        {recipe.tools.map((tool, index) => (
+          <Badge key={`${tool}-${index}`} variant="violet">
             {tool}
           </Badge>
         ))}
@@ -42,6 +43,8 @@ export default function RecipeCard({ recipe }) {
           ))}
         </ol>
       </div>
+      <p className="mt-4 text-xs text-slate-500">최근 검토 {recipe.reviewedAt || recipe.updatedAt}</p>
+      <StatusActions contentKey={'작업 레시피:' + recipe.id} compact />
       <Link to={`/recipes/${recipe.id}`} className="btn-outline mt-5">
         상세보기 <ArrowRight className="h-4 w-4" />
       </Link>

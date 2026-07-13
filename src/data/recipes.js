@@ -1,3 +1,5 @@
+import { recipeAdditions } from './recipeAdditions.js';
+
 // Recipe data schema:
 // Recipes are result-first workflows. Add tools, steps, checklist, prompt, and related ids.
 export const recipeCategories = [
@@ -10,6 +12,9 @@ export const recipeCategories = [
   '발표자료',
   '포트폴리오',
   '수업 요약',
+  '강의 영상',
+  '유튜브',
+  '바이브코딩',
 ];
 
 export const recipes = [
@@ -363,4 +368,7 @@ for (const recipe of recipes) {
   recipe.solutions = recipe.solutions || ['작업 목적을 한 문장으로 먼저 정합니다.', '도구별 역할을 나눠 순서대로 진행합니다.'];
   recipe.relatedPrompts = recipe.relatedPrompts || [];
   recipe.relatedResources = recipe.relatedResources || [];
+  recipe.reviewedAt = recipe.reviewedAt || recipe.updatedAt || '2026.05';
 }
+
+recipes.push(...recipeAdditions);

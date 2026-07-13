@@ -7,6 +7,7 @@ import PromptCard from '../components/PromptCard.jsx';
 import SearchBar from '../components/SearchBar.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import { promptCategories, prompts } from '../data/prompts.js';
+import PageMeta from '../components/PageMeta.jsx';
 
 export default function PromptsPage() {
   const [searchParams] = useSearchParams();
@@ -24,6 +25,7 @@ export default function PromptsPage() {
 
   return (
     <div className="page-shell">
+      <PageMeta title="프롬프트" />
       <SectionTitle
         eyebrow="Prompt Library"
         title="프롬프트 자료실"
@@ -31,7 +33,7 @@ export default function PromptsPage() {
       />
       <div className="mb-6 flex flex-wrap gap-2">
         <Badge variant="lime">복사 버튼 지원</Badge>
-        <Badge variant="cyan">Flow 프롬프트 강화</Badge>
+        <Badge variant="cyan">Vrew · NotebookLM · 바이브코딩 추가</Badge>
       </div>
       <div className="space-y-4">
         <SearchBar value={query} onChange={setQuery} placeholder="Flow 캐릭터, 걷는 캐릭터, 자기소개서, 카드뉴스 검색" />

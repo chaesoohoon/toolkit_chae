@@ -2,6 +2,7 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Badge, { DifficultyBadge, PricingBadge } from './Badge.jsx';
 import Rating from './Rating.jsx';
+import StatusActions from './StatusActions.jsx';
 
 export default function ToolCard({ tool }) {
   return (
@@ -16,7 +17,10 @@ export default function ToolCard({ tool }) {
             <p className="text-sm text-muted">{tool.category}</p>
           </div>
         </div>
-        {tool.featured && <Badge variant="lime">추천</Badge>}
+        <div className="flex flex-col items-end gap-2">
+          {tool.recommended && <Badge variant="lime">추천</Badge>}
+          {tool.isNew && <Badge variant="success">신규</Badge>}
+        </div>
       </div>
 
       <div className="mb-4 flex flex-wrap gap-2">
@@ -36,14 +40,16 @@ export default function ToolCard({ tool }) {
       <div className="mt-4">
         <Rating value={tool.rating} />
       </div>
+      <p className="mt-4 text-xs text-slate-500">최근 검토 {tool.reviewedAt}</p>
+      <StatusActions contentKey={'도구:' + tool.id} compact allowComplete={false} />
       <div className="mt-4 flex flex-wrap gap-2">
-        {tool.tags.slice(0, 4).map((tag) => (
-          <Badge key={tag}>{tag}</Badge>
+        {tool.tags.slice(0, 4).map((tag, index) => (
+          <Badge key={`${tag}-${index}`}>{tag}</Badge>
         ))}
       </div>
       <div className="mt-5 grid gap-2 sm:grid-cols-2">
         {tool.url && (
-          <a href={tool.url} target="_blank" rel="noreferrer" className="btn-primary">
+          <a href={tool.url} target="_blank" rel="noreferrer" className="btn-primary" aria-label={tool.name + ' 공식 사이트 새 창 열기'}>
             바로가기 <ExternalLink className="h-4 w-4" />
           </a>
         )}
@@ -53,7 +59,7 @@ export default function ToolCard({ tool }) {
         <Link to={`/prompts?search=${encodeURIComponent(tool.relatedPromptQuery || tool.name)}`} className="btn-outline">
           관련 프롬프트
         </Link>
-        <Link to={`/recipes/${tool.relatedRecipeId || 'ai-card-news'}`} className="btn-outline">
+        <Link to={'/recipes/' + (tool.relatedRecipeId || 'ai-card-news')} className="btn-outline">
           관련 레시피
         </Link>
       </div>

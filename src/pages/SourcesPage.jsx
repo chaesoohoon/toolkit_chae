@@ -7,6 +7,7 @@ import SearchBar from '../components/SearchBar.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import SourceCard from '../components/SourceCard.jsx';
 import { designSources, sourceCategories } from '../data/sources.js';
+import PageMeta from '../components/PageMeta.jsx';
 
 export default function SourcesPage() {
   const [searchParams] = useSearchParams();
@@ -24,6 +25,7 @@ export default function SourcesPage() {
 
   return (
     <div className="page-shell">
+      <PageMeta title="디자인 소스" />
       <SectionTitle
         eyebrow="Design Sources"
         title="디자인 소스 다운받기"

@@ -1,5 +1,7 @@
 import Badge from './Badge.jsx';
 import CopyButton from './CopyButton.jsx';
+import StatusActions from './StatusActions.jsx';
+import { Link } from 'react-router-dom';
 
 export default function PromptCard({ prompt }) {
   return (
@@ -42,12 +44,13 @@ export default function PromptCard({ prompt }) {
           <Badge key={tag}>{tag}</Badge>
         ))}
       </div>
+      <StatusActions contentKey={'프롬프트:' + prompt.id} compact allowComplete={false} />
       <div className="mt-5 grid gap-2 sm:grid-cols-3">
         <CopyButton text={prompt.prompt} />
         <CopyButton text={`${prompt.prompt}\n\n추가 요청:\n${prompt.repairPrompt}`} className="btn-outline" />
-        <a className="btn-outline" href={prompt.relatedRecipes?.[0] ? `/recipes/${prompt.relatedRecipes[0]}` : '/recipes'}>
+        <Link className="btn-outline" to={prompt.relatedRecipes?.[0] ? '/recipes/' + prompt.relatedRecipes[0] : '/recipes'}>
           관련 레시피
-        </a>
+        </Link>
       </div>
     </article>
   );

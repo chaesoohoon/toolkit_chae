@@ -1,30 +1,36 @@
+import { additionalTools } from './toolAdditions.js';
+
 // AI tool data schema:
 // Add a new tool by copying one object and changing id/name/category fields.
 // id is used in /tools/:id, so keep it lowercase and unique.
 export const aiCategories = [
   '전체',
-  'AI 글쓰기',
+  'AI 글쓰기·기획',
+  'AI 검색·자료정리',
   'AI 이미지 생성',
-  'AI 영상 소스 제작',
-  'AI 발표자료',
-  'AI 자료정리',
-  'AI 디자인 보조',
-  'AI 코딩 / 웹 제작',
-  '무료 AI툴 추천',
+  'AI 영상 생성',
+  '영상 편집',
+  'AI 음성·더빙',
+  'AI 음악·오디오',
+  '발표·문서',
+  '디자인 보조',
+  '바이브코딩·웹 제작',
+  '무료 보조 도구',
 ];
 
 export const toolCategories = [
   '전체',
-  '글쓰기',
-  '이미지 생성',
-  '영상 소스',
+  'AI 글쓰기·기획',
+  'AI 검색·자료정리',
+  'AI 이미지 생성',
+  'AI 영상 생성',
   '영상 편집',
-  '발표자료',
-  '자료정리',
+  'AI 음성·더빙',
+  'AI 음악·오디오',
+  '발표·문서',
   '디자인 보조',
-  '코딩',
-  '배경 제거',
-  '무료 추천',
+  '바이브코딩·웹 제작',
+  '무료 보조 도구',
 ];
 
 export const tools = [
@@ -585,6 +591,8 @@ tools.push(
   },
 );
 
+tools.push(...additionalTools);
+
 const toolUrlById = {
   chatgpt: 'https://chatgpt.com',
   gemini: 'https://gemini.google.com',
@@ -613,25 +621,87 @@ const toolUrlById = {
 };
 
 const toolCategoryMap = {
-  'AI 글쓰기': '글쓰기',
-  'AI 이미지 생성': '이미지 생성',
-  'AI 영상 소스 제작': '영상 소스',
-  'AI 발표자료': '발표자료',
-  'AI 자료정리': '자료정리',
+  'AI 글쓰기': 'AI 글쓰기·기획',
+  '글쓰기': 'AI 글쓰기·기획',
+  'AI 이미지 생성': 'AI 이미지 생성',
+  '이미지 생성': 'AI 이미지 생성',
+  'AI 영상 소스 제작': 'AI 영상 생성',
+  '영상 소스': 'AI 영상 생성',
+  'AI 발표자료': '발표·문서',
+  '발표자료': '발표·문서',
+  'AI 자료정리': 'AI 검색·자료정리',
+  '자료정리': 'AI 검색·자료정리',
   'AI 디자인 보조': '디자인 보조',
-  'AI 코딩 / 웹 제작': '코딩',
-  '무료 AI툴 추천': '무료 추천',
+  '디자인 보조': '디자인 보조',
+  'AI 코딩 / 웹 제작': '바이브코딩·웹 제작',
+  '무료 AI툴 추천': '무료 보조 도구',
+  '무료 추천': '무료 보조 도구',
+};
+
+const categoryById = {
+  flow: 'AI 영상 생성',
+  'remove-bg': '디자인 보조',
+  capcut: '영상 편집',
+  clipchamp: '영상 편집',
+  elevenlabs: 'AI 음성·더빙',
+  runway: 'AI 영상 생성',
+  pika: 'AI 영상 생성',
+  kling: 'AI 영상 생성',
+  'figma-ai': '바이브코딩·웹 제작',
+  'freepik-ai': 'AI 이미지 생성',
+  'microsoft-designer': '디자인 보조',
+  photopea: '무료 보조 도구',
+};
+
+const reviewedAtById = {
+  chatgpt: '2026.07',
+  gemini: '2026.07',
+  notebooklm: '2026.07',
+  flow: '2026.07',
+  canva: '2026.06',
+  gamma: '2026.06',
+  'adobe-firefly': '2026.07',
+  capcut: '2026.06',
+  runway: '2026.06',
+  kling: '2026.07',
 };
 
 for (const tool of tools) {
   tool.url = toolUrlById[tool.id] || tool.url;
-  tool.toolCategory = toolCategoryMap[tool.category] || tool.category;
+  tool.legacyCategory = tool.category;
+  tool.toolCategory = categoryById[tool.id] || toolCategoryMap[tool.category] || tool.category;
+  tool.category = tool.toolCategory;
   tool.coreFeatures = tool.coreFeatures || tool.examples || [];
   tool.bestFor = tool.bestFor || tool.whenToUse || [];
   tool.classExamples = tool.classExamples || tool.examples || [];
   tool.cautions = tool.cautions || tool.mistakes || [];
+  tool.studentMistakes = tool.studentMistakes || tool.cautions;
+  tool.usageSteps = tool.usageSteps || [
+    '작업 목적과 결과물 형식을 정합니다.',
+    tool.name + '에서 필요한 기능만 선택해 초안을 만듭니다.',
+    '결과를 원본과 비교하고 오류를 수정합니다.',
+    '최종 파일과 작업 조건을 함께 기록합니다.',
+  ];
   tool.teacherTip = tool.teacherTip || tool.hotTip;
   tool.rating = tool.classUse?.includes('매우') ? 5 : tool.classUse?.includes('높음') ? 4 : tool.classUse?.includes('중간') ? 3 : 2;
   tool.relatedPromptQuery = tool.relatedPrompts?.[0] || tool.name;
   tool.relatedRecipeId = tool.relatedRecipes?.[0] || 'ai-card-news';
+  tool.reviewedAt = tool.reviewedAt || reviewedAtById[tool.id] || tool.updatedAt || '2026.05';
+  tool.changeNotice = tool.changeNotice || '무료 제공 범위와 요금, 기능은 변경될 수 있으므로 공식 사이트에서 최신 정보를 확인하세요.';
+  tool.recommended = Boolean(tool.recommended || tool.featured);
+  tool.popular = Boolean(tool.popular);
+  tool.tags = tool.tags || [tool.name, tool.category];
+}
+
+const notebooklm = tools.find((tool) => tool.id === 'notebooklm');
+if (notebooklm) {
+  notebooklm.summary = 'PDF, 문서, 웹사이트 등 사용자가 추가한 출처를 바탕으로 질문하고 복습 자료를 만드는 자료 기반 AI입니다.';
+  notebooklm.useCase = '수업 자료를 출처 기반으로 요약하고 퀴즈, 오디오·비디오 오버뷰, 마인드맵, 플래시카드, 인포그래픽, 슬라이드 덱으로 확장할 때 사용합니다.';
+  notebooklm.coreFeatures = ['PDF·문서·웹사이트 기반 질문', '출처 기반 요약', '오디오 오버뷰', '비디오 오버뷰', '마인드맵', '플래시카드와 퀴즈', '인포그래픽', '슬라이드 덱', '자료 공유'];
+  notebooklm.usageSteps = ['수업 PDF와 참고 웹사이트를 추가합니다.', '핵심 내용과 실수 포인트를 출처 기반으로 요약합니다.', '퀴즈와 플래시카드를 생성합니다.', '오디오 또는 비디오 오버뷰를 만듭니다.', '마인드맵·인포그래픽·슬라이드 덱으로 정리해 공유합니다.'];
+  notebooklm.classExamples = ['수업 복습 노트', '시험 전 체크리스트', '퀴즈와 플래시카드', '오디오 복습 자료', '발표용 슬라이드 초안'];
+  notebooklm.studentMistakes = ['출처를 추가하지 않고 일반 챗봇처럼 사용함', '생성 결과의 인용 출처를 확인하지 않음', '개인정보나 공개하면 안 되는 자료를 업로드함'];
+  notebooklm.cautions = notebooklm.studentMistakes;
+  notebooklm.relatedRecipes = ['notebooklm-study-pack'];
+  notebooklm.relatedRecipeId = 'notebooklm-study-pack';
 }

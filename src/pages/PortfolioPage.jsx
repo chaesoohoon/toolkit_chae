@@ -6,6 +6,8 @@ import PortfolioCard from '../components/PortfolioCard.jsx';
 import SearchBar from '../components/SearchBar.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import { portfolioCategories, portfolioKits } from '../data/portfolioKits.js';
+import ContactCTA from '../components/ContactCTA.jsx';
+import PageMeta from '../components/PageMeta.jsx';
 
 export default function PortfolioPage() {
   const [query, setQuery] = useState('');
@@ -22,6 +24,7 @@ export default function PortfolioPage() {
 
   return (
     <div className="page-shell">
+      <PageMeta title="포트폴리오" />
       <SectionTitle
         eyebrow="Portfolio Kit"
         title="포트폴리오 / 취업 키트"
@@ -41,6 +44,7 @@ export default function PortfolioPage() {
         ))}
       </div>
       {filtered.length === 0 && <div className="mt-8"><EmptyState /></div>}
+      <div className="section-gap"><ContactCTA compact title="포트폴리오와 취업 준비 교육이 필요하신가요?" /></div>
     </div>
   );
 }

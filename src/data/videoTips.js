@@ -1,3 +1,5 @@
+import { videoTipAdditions } from './videoTipAdditions.js';
+
 // Video tip data schema:
 // This archive is intentionally Flow + Premiere centered. Runway/Pika items stay in the alternative-tool category.
 export const videoCategories = [
@@ -6,6 +8,8 @@ export const videoCategories = [
   'Premiere Pro',
   'After Effects',
   'CapCut',
+  'Vrew',
+  'YouTube Studio',
   'AI 이미지 기반 영상 제작',
   '캐릭터 걷기 애니메이션',
   '숏폼 제작',
@@ -53,7 +57,12 @@ const video = ({
   toolsNeeded: [program],
   blockers: cautions?.[0] || '영상 흐름이 어색함',
   studentMistakes: cautions,
-  relatedSites: ['flow-site', 'remove-bg-site', 'capcut-site'],
+  relatedSites:
+    program === 'Flow'
+      ? ['flow-site', 'remove-bg-site']
+      : program === 'CapCut'
+        ? ['capcut-site']
+        : [],
   relatedPrompts: ['shortform-script'],
   solutions: ['소스를 먼저 정리합니다.', '움직임은 작게 시작해 자연스럽게 키웁니다.', '모바일 화면에서 자막과 피사체가 겹치지 않는지 확인합니다.'],
   resources: ['프리미어 숏폼 제작 체크리스트', 'Flow 이미지 프롬프트 모음'],
@@ -468,3 +477,5 @@ videoTips.push(
     hotTip: '모바일에서 보는 영상은 모바일에서 마지막 확인을 해야 합니다. 다만 원본 Premiere 파일은 꼭 보관하세요.',
   }),
 );
+
+videoTips.push(...videoTipAdditions);

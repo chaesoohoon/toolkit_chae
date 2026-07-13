@@ -1,8 +1,10 @@
 import { ArrowRight, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Badge, { DifficultyBadge } from './Badge.jsx';
+import StatusActions from './StatusActions.jsx';
 
 export default function TipCard({ tip }) {
+  const typeLabel = tip.type === 'video' ? '영상 팁' : tip.type === 'ai' ? 'AI 팁' : '그래픽 팁';
   return (
     <article className="card flex h-full flex-col p-5">
       <div className="mb-4 flex items-start justify-between gap-4">
@@ -50,10 +52,12 @@ export default function TipCard({ tip }) {
         <span className="font-bold text-lime">꿀팁</span> {tip.hotTip}
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
-        {tip.tags.slice(0, 4).map((tag) => (
-          <Badge key={tag}>{tag}</Badge>
+        {tip.tags.slice(0, 4).map((tag, index) => (
+          <Badge key={`${tag}-${index}`}>{tag}</Badge>
         ))}
       </div>
+      <p className="mt-4 text-xs text-slate-500">최근 검토 {tip.reviewedAt || tip.updatedAt}</p>
+      <StatusActions contentKey={typeLabel + ':' + tip.id} compact />
       <Link to={`/tips/${tip.id}`} className="btn-outline mt-5">
         상세보기 <ArrowRight className="h-4 w-4" />
       </Link>

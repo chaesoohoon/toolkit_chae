@@ -7,6 +7,8 @@ import SearchBar from '../components/SearchBar.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import TipCard from '../components/TipCard.jsx';
 import { aiTipCategories, aiTips } from '../data/aiTips.js';
+import ContactCTA from '../components/ContactCTA.jsx';
+import PageMeta from '../components/PageMeta.jsx';
 
 export default function AiPage() {
   const [searchParams] = useSearchParams();
@@ -24,13 +26,14 @@ export default function AiPage() {
 
   return (
     <div className="page-shell">
+      <PageMeta title="AI 활용" />
       <SectionTitle
         eyebrow="AI Tools"
         title="AI 활용 꿀팁"
         description="ChatGPT부터 Flow, Gemini, NotebookLM, Gamma, Canva까지 수업에서 활용한 AI 작업법을 상황별로 정리했습니다. 툴 이름보다 중요한 건 언제 어떤 순서로 써야 하는지입니다."
       />
       <div className="mb-6 flex flex-wrap gap-2">
-        <Badge variant="lime">최근 업데이트 2026.05</Badge>
+        <Badge variant="lime">최근 검토 2026.07</Badge>
         <Badge variant="cyan">추천 자료 표시</Badge>
       </div>
       <div className="space-y-4">
@@ -43,6 +46,7 @@ export default function AiPage() {
         ))}
       </div>
       {filtered.length === 0 && <div className="mt-8"><EmptyState /></div>}
+      <div className="section-gap"><ContactCTA compact title="AI 활용 교육과 콘텐츠 제작 과정이 필요하신가요?" /></div>
     </div>
   );
 }

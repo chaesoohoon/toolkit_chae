@@ -2,6 +2,7 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Badge, { PricingBadge } from './Badge.jsx';
 import Rating from './Rating.jsx';
+import StatusActions from './StatusActions.jsx';
 
 export default function SiteCard({ site }) {
   return (
@@ -37,8 +38,9 @@ export default function SiteCard({ site }) {
       <div className="mt-4">
         <Rating value={site.popular || site.featured ? 5 : 4} />
       </div>
+      <StatusActions contentKey={'사이트:' + site.id} compact allowComplete={false} />
       <div className="mt-5 grid gap-2 sm:grid-cols-3">
-        <a className="btn-primary" href={site.url} target="_blank" rel="noreferrer">
+        <a className="btn-primary" href={site.url} target="_blank" rel="noreferrer" aria-label={site.name + ' 새 창 열기'}>
           사이트 열기 <ExternalLink className="h-4 w-4" />
         </a>
         <Link className="btn-outline" to={`/sites/${site.id}`}>

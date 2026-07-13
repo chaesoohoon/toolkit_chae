@@ -1,3 +1,5 @@
+import { promptAdditions } from './promptAdditions.js';
+
 // Prompt data schema:
 // prompt is copied by the "프롬프트 복사" button. Keep placeholders visible for students to fill in.
 export const promptCategories = [
@@ -16,6 +18,10 @@ export const promptCategories = [
   '자기소개서',
   '면접 준비',
   '수업 요약',
+  'Vrew',
+  'NotebookLM',
+  '바이브코딩',
+  '유튜브',
   '카카오톡 공유 요약',
 ];
 
@@ -416,6 +422,8 @@ Premiere에서 스톱모션처럼 사용할 수 있게 각 자세가 구분되�
     tags: ['수업복습', '요약', '체크리스트'],
   },
 ];
+
+prompts.push(...promptAdditions);
 
 prompts.push(
   {

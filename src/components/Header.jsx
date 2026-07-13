@@ -1,71 +1,79 @@
-import { Archive, Menu } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { Archive, ChevronDown, Heart, Mail, Menu, X } from 'lucide-react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { primaryNav, secondaryNav } from '../data/siteConfig.js';
 
-const navItems = [
-  { label: 'Home', to: '/' },
-  { label: 'AI', to: '/ai' },
-  { label: 'Tools', to: '/tools' },
-  { label: 'Sites', to: '/sites' },
-  { label: 'Sources', to: '/sources' },
-  { label: 'Graphic', to: '/graphic' },
-  { label: 'Video', to: '/video' },
-  { label: 'Prompts', to: '/prompts' },
-  { label: 'Recipes', to: '/recipes' },
-  { label: 'Portfolio', to: '/portfolio' },
-  { label: 'Resources', to: '/resources' },
-];
+const GlobalSearch = lazy(() => import('./GlobalSearch.jsx'));
+
+const navClass = ({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`;
 
 export default function Header() {
-  return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-base/80 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <NavLink to="/" className="flex shrink-0 items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-lg border border-cyan/30 bg-cyan/10 text-cyan shadow-glow">
-            <Archive className="h-5 w-5" />
-          </span>
-          <span className="leading-tight">
-            <span className="block text-sm font-black text-slate-50 sm:text-base">채수훈 클래스 툴킷</span>
-            <span className="hidden text-xs text-muted sm:block">Class Archive</span>
-          </span>
-        </NavLink>
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
 
-        <nav className="ml-auto hidden items-center gap-1 lg:flex">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                `rounded-full px-3 py-2 text-sm font-semibold transition ${
-                  isActive ? 'bg-white/10 text-cyan' : 'text-muted hover:bg-white/5 hover:text-slate-50'
-                }`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+  useEffect(() => setMobileOpen(false), [location.pathname]);
+
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, []);
+
+  return (
+    <header className="site-header">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+        <Link to="/" className="brand-link" aria-label="채수훈 클래스 툴킷 홈">
+          <span className="brand-mark"><Archive className="h-5 w-5" /></span>
+          <span className="min-w-0 leading-tight">
+            <strong className="block truncate text-sm text-white sm:text-base">채수훈 클래스 툴킷</strong>
+            <span className="hidden text-[11px] text-slate-400 sm:block">AI · Design · Video · Vibe Coding</span>
+          </span>
+        </Link>
+
+        <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label="주요 메뉴">
+          {primaryNav.slice(1).map((item) => <NavLink key={item.to} to={item.to} className={navClass}>{item.label}</NavLink>)}
+          <details className="nav-more relative">
+            <summary className="nav-link cursor-pointer list-none">더보기 <ChevronDown className="h-4 w-4" /></summary>
+            <div className="nav-menu">
+              {secondaryNav.slice(0, -1).map((item) => (
+                <NavLink key={item.to} to={item.to} className="nav-menu-link">{item.label}</NavLink>
+              ))}
+              <NavLink to="/favorites" className="nav-menu-link"><Heart className="h-4 w-4" />내 학습함</NavLink>
+            </div>
+          </details>
         </nav>
 
-        <div className="ml-auto flex min-w-0 flex-1 items-center gap-2 lg:hidden">
-          <Menu className="h-5 w-5 shrink-0 text-muted" />
-          <nav className="flex min-w-0 flex-1 gap-2 overflow-x-auto py-1">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  `shrink-0 rounded-full border px-3 py-2 text-xs font-bold transition ${
-                    isActive
-                      ? 'border-cyan/50 bg-cyan/15 text-cyan'
-                      : 'border-white/10 bg-white/[0.03] text-muted'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
+        <div className="ml-auto flex items-center gap-2 lg:ml-1">
+          <Suspense fallback={<span className="icon-button" aria-hidden="true" />}>
+            <GlobalSearch />
+          </Suspense>
+          <Link className="btn-primary hidden xl:inline-flex" to="/contact"><Mail className="h-4 w-4" /> 문의하기</Link>
+          <button
+            type="button"
+            className="icon-button lg:hidden"
+            onClick={() => setMobileOpen((value) => !value)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            aria-label={mobileOpen ? '메뉴 닫기' : '메뉴 열기'}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </div>
+
+      {mobileOpen && (
+        <nav id="mobile-menu" className="mobile-menu lg:hidden" aria-label="모바일 메뉴">
+          <div className="grid grid-cols-2 gap-1">
+            {[...primaryNav, ...secondaryNav.slice(0, -1)].map((item) => (
+              <NavLink key={item.to} to={item.to} className={navClass}>{item.label}</NavLink>
+            ))}
+            <NavLink to="/favorites" className={navClass}><Heart className="h-4 w-4" />내 학습함</NavLink>
+          </div>
+          <Link className="btn-primary mt-4 w-full" to="/contact"><Mail className="h-4 w-4" />채수훈에게 문의하기</Link>
+        </nav>
+      )}
     </header>
   );
 }

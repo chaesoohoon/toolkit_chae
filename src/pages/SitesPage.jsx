@@ -7,6 +7,7 @@ import SearchBar from '../components/SearchBar.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import SiteCard from '../components/SiteCard.jsx';
 import { siteCategories, sites } from '../data/sites.js';
+import PageMeta from '../components/PageMeta.jsx';
 
 export default function SitesPage() {
   const [searchParams] = useSearchParams();
@@ -24,6 +25,7 @@ export default function SitesPage() {
 
   return (
     <div className="page-shell">
+      <PageMeta title="유용한 사이트" />
       <SectionTitle
         eyebrow="Useful Sites"
         title="유용한 사이트 모음"

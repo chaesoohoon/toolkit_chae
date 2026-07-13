@@ -1,77 +1,29 @@
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowRight, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Badge from './Badge.jsx';
 
-const heroBadges = ['AI Tools', 'Graphic Design', 'Video Design', 'Prompt Library', 'Portfolio Kit', 'Class Archive'];
-const cheatKeys = [
-  'ChatGPT로 카드뉴스 원고 만들기',
-  'Flow로 캐릭터 이미지 만들기',
-  '포토샵 그림자 자연스럽게 만들기',
-  '프리미어 숏폼 1080×1920 세팅',
-  '포트폴리오 설명글 자동 생성',
-];
+const programs = ['ChatGPT', 'Photoshop', 'Premiere Pro', 'Vrew', 'NotebookLM', 'AI Studio', 'GitHub', 'Vercel', 'Codex'];
 
 export default function Hero() {
   return (
-    <section className="relative py-14 md:py-20">
-      <div className="hero-atmosphere" />
-      <div className="relative grid gap-8 lg:grid-cols-[1.06fr_0.94fr] lg:items-center">
-        <div>
-          <div className="mb-6 flex flex-wrap gap-2">
-            {heroBadges.map((badge) => (
-              <Badge key={badge} variant={badge === 'Class Archive' ? 'lime' : 'cyan'}>
-                {badge}
-              </Badge>
-            ))}
-          </div>
-          <h1 className="max-w-4xl text-4xl font-black leading-tight tracking-normal text-slate-50 sm:text-5xl lg:text-6xl">
-            수업 끝나고 막힐 때
-            <br />
-            <span className="text-gradient">여기서 다시 보면 됩니다.</span>
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-            AI · 그래픽 · 영상 · 디자인 소스 · 프롬프트 · 포트폴리오까지
-            <br className="hidden sm:block" />
-            채수훈 수업생을 위한 실전 치트키 아카이브
-          </p>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:max-w-2xl">
-            <Link className="btn-primary" to="/tools">
-              AI 도구 모음 보기 <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link className="btn-outline" to="/sites">
-              유용한 사이트 보기 <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link className="btn-outline" to="/sources">
-              디자인 소스 다운받기 <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link className="btn-outline" to="/prompts">
-              프롬프트 복사하기 <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+    <section className="home-hero" aria-labelledby="home-title">
+      <div className="max-w-5xl">
+        <div className="flex flex-wrap gap-2">
+          <Badge variant="cyan">15년+ 디자인 실무·교육 경험</Badge>
+          <Badge variant="success">수업 기반 실전 아카이브</Badge>
         </div>
-
-        <div className="card p-5 shadow-violet">
-          <div className="mb-5 flex items-center justify-between">
-            <div>
-              <Badge variant="lime">Today</Badge>
-              <h2 className="mt-3 text-2xl font-black text-slate-50">오늘의 추천 치트키</h2>
-            </div>
-            <span className="grid h-11 w-11 place-items-center rounded-lg border border-violet/30 bg-violet/10 text-violet">
-              <Sparkles className="h-5 w-5" />
-            </span>
-          </div>
-          <div className="space-y-3">
-            {cheatKeys.map((item, index) => (
-              <div
-                key={item}
-                className="flex gap-4 rounded-lg border border-white/10 bg-base/55 p-4 transition hover:border-cyan/30 hover:bg-white/[0.06]"
-              >
-                <span className="font-mono text-sm font-bold text-cyan">{String(index + 1).padStart(2, '0')}</span>
-                <span className="text-sm font-semibold text-slate-100">{item}</span>
-              </div>
-            ))}
-          </div>
+        <p className="mt-8 text-sm font-bold text-blue-300">채수훈 클래스 툴킷</p>
+        <h1 id="home-title">AI부터 디자인, 영상,<br className="hidden sm:block" /> 바이브코딩까지</h1>
+        <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-slate-200 md:text-xl">수업에서 배운 내용을 실제 작업으로 연결하는 실전 툴킷</p>
+        <p className="mt-3 max-w-3xl text-base leading-8 text-slate-400">도구 소개에 그치지 않고 사용 순서, 실수 포인트, 프롬프트, 작업 레시피까지 한곳에서 확인하세요.</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a className="btn-primary" href="#core-content">핵심 콘텐츠 둘러보기 <ArrowDown className="h-4 w-4" /></a>
+          <a className="btn-outline" href="#learning-fields">분야별 학습 시작 <ArrowRight className="h-4 w-4" /></a>
+          <Link className="btn-outline" to="/contact"><Mail className="h-4 w-4" />채수훈에게 문의하기</Link>
         </div>
+      </div>
+      <div className="program-strip" aria-label="주요 수업 프로그램">
+        {programs.map((program) => <span key={program}>{program}</span>)}
       </div>
     </section>
   );

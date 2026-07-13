@@ -1,6 +1,42 @@
 // Recent updates shown on the home page.
 export const updates = [
   {
+    id: 'u-vrew-workflow',
+    title: 'Vrew 자동 자막부터 Premiere 연계까지 12단계 추가',
+    type: '영상 팁',
+    status: '신규',
+    date: '2026.07.13',
+    reviewedAt: '2026.07',
+    href: '/video?search=Vrew',
+  },
+  {
+    id: 'u-vibe-coding',
+    title: 'AI Studio·GitHub·Vercel·Codex 바이브코딩 학습 경로 추가',
+    type: '바이브코딩',
+    status: '신규',
+    date: '2026.07.13',
+    reviewedAt: '2026.07',
+    href: '/vibe-coding',
+  },
+  {
+    id: 'u-notebooklm',
+    title: 'NotebookLM 복습 자료·퀴즈·오버뷰·슬라이드 활용 업데이트',
+    type: 'AI 활용',
+    status: '업데이트',
+    date: '2026.07.12',
+    reviewedAt: '2026.07',
+    href: '/tools/notebooklm',
+  },
+  {
+    id: 'u-youtube',
+    title: '유튜브 채널 개설부터 첫 영상·쇼츠 업로드 흐름 추가',
+    type: '작업 레시피',
+    status: '신규',
+    date: '2026.07.11',
+    reviewedAt: '2026.07',
+    href: '/recipes/youtube-first-upload',
+  },
+  {
     id: 'u-flow-premiere',
     title: 'Flow + Premiere 숏폼 핵심 레시피 추가',
     type: '작업 레시피',

@@ -1,4 +1,5 @@
 import Badge from './Badge.jsx';
+import StatusActions from './StatusActions.jsx';
 
 export default function PortfolioCard({ item }) {
   return (
@@ -27,6 +28,7 @@ export default function PortfolioCard({ item }) {
       <Badge variant="violet" className="mt-4">
         취업 준비 키트
       </Badge>
+      <StatusActions contentKey={'포트폴리오:' + item.id} compact allowComplete={false} />
     </article>
   );
 }

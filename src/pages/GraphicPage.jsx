@@ -6,6 +6,8 @@ import SearchBar from '../components/SearchBar.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import TipCard from '../components/TipCard.jsx';
 import { graphicCategories, graphicTips } from '../data/graphicTips.js';
+import ContactCTA from '../components/ContactCTA.jsx';
+import PageMeta from '../components/PageMeta.jsx';
 
 export default function GraphicPage() {
   const [query, setQuery] = useState('');
@@ -22,6 +24,7 @@ export default function GraphicPage() {
 
   return (
     <div className="page-shell">
+      <PageMeta title="그래픽디자인" />
       <SectionTitle
         eyebrow="Graphic Design"
         title="그래픽 디자인"
@@ -29,7 +32,7 @@ export default function GraphicPage() {
       />
       <div className="mb-6 flex flex-wrap gap-2">
         <Badge variant="lime">Photoshop · Illustrator · InDesign</Badge>
-        <Badge variant="cyan">최근 업데이트 2026.05</Badge>
+        <Badge variant="cyan">최근 검토 2026.07</Badge>
       </div>
       <div className="space-y-4">
         <SearchBar value={query} onChange={setQuery} placeholder="누끼, 마스크, 펜툴, GTQid, 포트폴리오 검색" />
@@ -41,6 +44,7 @@ export default function GraphicPage() {
         ))}
       </div>
       {filtered.length === 0 && <div className="mt-8"><EmptyState /></div>}
+      <div className="section-gap"><ContactCTA compact title="그래픽디자인 교육과 결과물 제작이 필요하신가요?" /></div>
     </div>
   );
 }
