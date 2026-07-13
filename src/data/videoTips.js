@@ -1,4 +1,8 @@
 import { videoTipAdditions } from './videoTipAdditions.js';
+import { obsTips } from './obsTips.js';
+import { shortformTips } from './shortformTips.js';
+import { cinematicTips } from './cinematicTips.js';
+import { marketingTips } from './marketingTips.js';
 
 // Video tip data schema:
 // This archive is intentionally Flow + Premiere centered. Runway/Pika items stay in the alternative-tool category.
@@ -10,6 +14,21 @@ export const videoCategories = [
   'CapCut',
   'Vrew',
   'YouTube Studio',
+  'OBS Studio',
+  'OBS 오디오',
+  'OBS 녹화 설정',
+  'OBS 문제 해결',
+  'AI 숏폼 기초',
+  'AI 숏폼 유형',
+  'AI 숏폼 제작',
+  '시네마틱 영상',
+  '시네마틱 구도',
+  '시네마틱 카메라',
+  '시네마틱 조명',
+  '시네마틱 색감',
+  '시네마틱 구성',
+  '가상 영화 티저',
+  '숏폼 마케팅',
   'AI 이미지 기반 영상 제작',
   '캐릭터 걷기 애니메이션',
   '숏폼 제작',
@@ -478,4 +497,4 @@ videoTips.push(
   }),
 );
 
-videoTips.push(...videoTipAdditions);
+videoTips.push(...videoTipAdditions, ...obsTips, ...shortformTips, ...cinematicTips, ...marketingTips);

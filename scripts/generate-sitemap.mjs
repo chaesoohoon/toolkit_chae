@@ -17,7 +17,7 @@ if (!configuredUrl) {
 }
 
 const siteUrl = configuredUrl.startsWith('http') ? configuredUrl : 'https://' + configuredUrl;
-const staticRoutes = ['/', '/ai', '/graphic', '/video', '/vibe-coding', '/tools', '/prompts', '/recipes', '/resources', '/portfolio', '/about', '/contact', '/search'];
+const staticRoutes = ['/', '/ai', '/graphic', '/video', '/obs', '/shortform', '/cinematic', '/shortform-marketing', '/youtube', '/vibe-coding', '/tools', '/prompts', '/recipes', '/resources', '/portfolio', '/about', '/contact', '/search'];
 const routes = [
   ...staticRoutes,
   ...tools.map((item) => '/tools/' + item.id),

@@ -59,6 +59,19 @@ const makeTool = ({
 
 export const additionalTools = [
   makeTool({
+    id: 'obs-studio', name: 'OBS Studio', icon: 'OBS', category: '영상 편집', pricing: '무료', url: 'https://obsproject.com/', featured: true, popular: true, classUse: '매우 높음',
+    summary: '컴퓨터 화면, 프로그램 창, 웹캠, 마이크, 이미지와 영상을 하나의 화면으로 구성해 녹화하거나 실시간 방송할 수 있는 무료 프로그램입니다.',
+    useCase: '프로그램 강의, 화면과 웹캠 동시 녹화, 세로 쇼츠 촬영, 온라인 수업, 라이브 방송과 앱 시연 영상을 만들 때 사용합니다.',
+    coreFeatures: ['장면과 소스', '디스플레이·창 캡처', '웹캠', '오디오 믹서와 필터', '세로 녹화', '가상 카메라', '라이브 방송'],
+    usageSteps: ['녹화 목적과 화면비를 정합니다.', '장면과 필요한 소스를 구성합니다.', '마이크와 컴퓨터 소리를 구분합니다.', '10초 테스트 녹화로 화면과 소리를 확인합니다.', '본 녹화 후 Vrew 또는 Premiere에서 편집합니다.'],
+    classExamples: ['Photoshop·Illustrator 사용법 녹화', 'Premiere·After Effects 강의 녹화', '웹캠과 화면 동시 녹화', '세로 쇼츠 촬영', 'Zoom·Google Meet 가상 카메라'],
+    studentMistakes: ['마이크와 데스크톱 오디오를 중복 녹음함', '저장 위치와 화면비를 확인하지 않음', '테스트 없이 긴 녹화를 시작함'],
+    hotTip: '녹화 전에 10초만 테스트해도 검은 화면, 무음, 중복 음성과 잘못된 저장 위치를 대부분 발견할 수 있습니다.',
+    tags: ['OBS', 'OBS Studio', '화면 녹화', '웹캠', '마이크', '라이브'],
+    relatedPrompts: ['obs-class-plan'],
+    relatedRecipes: ['obs-program-lecture', 'obs-screen-webcam', 'obs-vertical-shorts'],
+  }),
+  makeTool({
     id: 'vrew', name: 'Vrew', icon: 'V', category: '영상 편집', url: 'https://vrew.voyagerx.com/ko/', featured: true, popular: true, classUse: '매우 높음',
     summary: '영상 속 음성을 글자로 변환하고 문서를 수정하듯 영상 컷과 자막을 편집할 수 있는 AI 영상 편집 프로그램입니다.',
     useCase: '강의 영상과 인터뷰, 쇼츠의 자동 자막을 만들고 문장 단위로 컷을 정리할 때 사용합니다.',

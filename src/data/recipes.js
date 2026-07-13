@@ -1,4 +1,5 @@
 import { recipeAdditions } from './recipeAdditions.js';
+import { videoProjects } from './videoProjects.js';
 
 // Recipe data schema:
 // Recipes are result-first workflows. Add tools, steps, checklist, prompt, and related ids.
@@ -15,6 +16,12 @@ export const recipeCategories = [
   '강의 영상',
   '유튜브',
   '바이브코딩',
+  'OBS 프로젝트',
+  'AI 숏폼',
+  '시네마틱 영상',
+  '가상 영화 티저',
+  '숏폼 마케팅',
+  '수업 프로젝트',
 ];
 
 export const recipes = [
@@ -371,4 +378,4 @@ for (const recipe of recipes) {
   recipe.reviewedAt = recipe.reviewedAt || recipe.updatedAt || '2026.05';
 }
 
-recipes.push(...recipeAdditions);
+recipes.push(...recipeAdditions, ...videoProjects);

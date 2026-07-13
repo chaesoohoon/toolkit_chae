@@ -46,6 +46,7 @@
 ## 라우트 유지 규칙
 
 - 기존 /ai, /tools, /sites, /sources, /graphic, /video, /recipes, /prompts, /portfolio, /resources와 상세 주소를 유지한다.
+- 영상 전용 /obs, /shortform, /cinematic, /shortform-marketing, /youtube 주소와 영상 하위 메뉴를 함께 유지한다.
 - 새 주소를 추가할 때 기존 주소를 삭제하거나 다른 의미로 재사용하지 않는다.
 - React Router 라우트와 vercel.json SPA rewrite를 함께 유지한다.
 - 존재하지 않는 주소는 앱 내부 404 페이지로 연결한다.
@@ -81,8 +82,9 @@
 - 의존성 설치: npm install --package-lock=false
 - 개발 서버: npm run dev
 - 프로덕션 빌드: npm run build
-- 필수 확인: 홈, 도구 목록·상세, Vrew 검색, 바이브코딩, 문의 폼, 즐겨찾기, 완료 표시, 404, 상세 주소 새로고침.
-- 화면 기준: 1440px, 768px, 390px.
+- 데이터 검증: npm run validate:data
+- 필수 확인: 홈, OBS·AI 숏폼·시네마틱·마케팅·유튜브 페이지, 도구 목록·상세, 검색과 필터, 프롬프트 복사, 문의 폼, 즐겨찾기, 완료 표시, 404, 상세 주소 새로고침.
+- 화면 기준: 1440px, 1024px, 768px, 390px.
 
 ## 환경변수와 비밀키
 

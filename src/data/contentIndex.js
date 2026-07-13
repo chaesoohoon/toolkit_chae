@@ -16,7 +16,22 @@ function entry(item, type, href, overrides = {}) {
   const summary = item.summary || item.description || item.useCase || item.preview || item.result || '';
   const category = item.toolCategory || item.category || item.categories?.[0] || type;
   const program = item.program || asText(item.tools) || asText(item.tags?.slice(0, 3));
-  const aliases = [title, summary, category, program, asText(item.tags), asText(item.whenToUse), asText(item.steps)]
+  const aliases = [
+    title,
+    summary,
+    category,
+    program,
+    item.result,
+    item.projectType,
+    item.shootingFree ? '촬영 없이 제작 얼굴 없는 영상' : '',
+    asText(item.tags),
+    asText(item.whenToUse),
+    asText(item.steps),
+    asText(item.checklist),
+    asText(item.problems),
+    asText(item.solutions),
+    asText(item.studentMistakes),
+  ]
     .join(' ')
     .normalize('NFKC')
     .toLocaleLowerCase('ko-KR');
@@ -32,6 +47,9 @@ function entry(item, type, href, overrides = {}) {
     href,
     difficulty: item.difficulty || '전체',
     pricing: item.pricing || '',
+    projectType: item.projectType || '',
+    shootingFree: Boolean(item.shootingFree),
+    isNew: Boolean(item.isNew || item.updatedAt === '2026.07' || item.reviewedAt === '2026.07'),
     popular: Boolean(item.popular || item.featured || item.recommended),
     updatedAt: item.reviewedAt || item.updatedAt || '',
     searchText: aliases,

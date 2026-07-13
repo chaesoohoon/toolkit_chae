@@ -5,6 +5,7 @@ import StatusActions from './StatusActions.jsx';
 
 export default function TipCard({ tip }) {
   const typeLabel = tip.type === 'video' ? '영상 팁' : tip.type === 'ai' ? 'AI 팁' : '그래픽 팁';
+  const blockerText = Array.isArray(tip.blockers) ? tip.blockers.join(' · ') : tip.blockers || tip.studentMistakes?.[0];
   return (
     <article className="card flex h-full flex-col p-5">
       <div className="mb-4 flex items-start justify-between gap-4">
@@ -43,9 +44,9 @@ export default function TipCard({ tip }) {
           ))}
         </ol>
       </div>
-      {(tip.blockers || tip.studentMistakes?.[0]) && (
+      {blockerText && (
         <p className="mt-4 text-sm leading-6 text-muted">
-          <span className="font-bold text-danger">자주 막히는 부분</span> {tip.blockers || tip.studentMistakes[0]}
+          <span className="font-bold text-danger">자주 막히는 부분</span> {blockerText}
         </p>
       )}
       <p className="mt-4 text-sm leading-6 text-muted">

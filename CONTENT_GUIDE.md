@@ -56,14 +56,20 @@
 - AI 팁: src/data/aiTips.js
 - 그래픽 팁 묶음: src/data/graphicTipAdditions.js
 - 영상 팁 묶음: src/data/videoTipAdditions.js
+- OBS 팁: src/data/obsTips.js
+- AI 숏폼 팁: src/data/shortformTips.js
+- 시네마틱·가상 영화 팁: src/data/cinematicTips.js
+- 숏폼 마케팅 팁: src/data/marketingTips.js
 
 팁 제목은 기능명만 쓰지 말고 행동이 보이게 쓴다. 예: 자동 자막보다 Vrew 자동 자막 생성.
 
 필수 내용은 사용 시점, 준비물, 핵심 개념, 3~7개 단계, 자주 막히는 부분, 해결법, 실수, 강사 팁, 관련 프롬프트·레시피, 최근 검토일이다.
 
+새 영상 팁은 가능하면 src/data/videoTipFactory.js의 createVideoTip을 사용한다. `program`, `category`, `tags`, `projectType`, `shootingFree` 값을 정확히 넣으면 통합 검색의 프로그램·프로젝트형·촬영 없이 제작 필터에 자동 반영된다.
+
 ## 프롬프트 추가
 
-src/data/promptAdditions.js에 추가한다.
+일반 프롬프트는 src/data/promptAdditions.js, 영상 과정 프롬프트는 src/data/videoPromptAdditions.js에 추가한다.
 
 - 어떤 상황에서 쓰는지 먼저 설명한다.
 - 결과 형식, 대상, 분량, 톤, 금지 조건을 포함한다.
@@ -73,7 +79,7 @@ src/data/promptAdditions.js에 추가한다.
 
 ## 작업 레시피 추가
 
-src/data/recipeAdditions.js에 추가한다.
+일반 레시피는 src/data/recipeAdditions.js, 영상 레시피와 수업 프로젝트는 src/data/videoProjects.js에 추가한다.
 
 - 제목은 최종 결과물 중심으로 작성한다.
 - tools에는 실제 사용하는 순서대로 도구를 적는다.
@@ -101,5 +107,6 @@ src/data/sites.js의 기존 항목을 복제한다.
 2. 카드와 상세 화면의 문구가 일치하는지 확인한다.
 3. 관련 프롬프트·레시피 링크가 열리는지 확인한다.
 4. 390px 모바일에서 긴 제목과 단계가 잘리지 않는지 확인한다.
-5. npm run build를 실행한다.
-6. 외부 도구의 최신 기능과 요금은 공식 사이트에서 다시 확인한다.
+5. npm run validate:data로 중복 ID와 관련 링크를 확인한다.
+6. npm run build를 실행한다.
+7. 외부 도구의 최신 기능과 요금은 공식 사이트에서 다시 확인한다.

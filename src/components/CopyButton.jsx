@@ -1,7 +1,7 @@
 import { Copy, Check } from 'lucide-react';
 import { useState } from 'react';
 
-export default function CopyButton({ text, className = '' }) {
+export default function CopyButton({ text, className = '', label = '프롬프트 복사' }) {
   const [copied, setCopied] = useState(false);
   const buttonClass = className.includes('btn-') ? className : `btn-primary ${className}`;
 
@@ -30,7 +30,7 @@ export default function CopyButton({ text, className = '' }) {
   return (
     <button type="button" onClick={handleCopy} className={buttonClass}>
       {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-      {copied ? '복사 완료!' : '프롬프트 복사'}
+      {copied ? '복사 완료!' : label}
     </button>
   );
 }

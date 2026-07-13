@@ -15,6 +15,21 @@ import { videoTips } from '../data/videoTips.js';
 
 const fieldIcons = { ai: Sparkles, graphic: PenTool, video: Clapperboard, vibe: Code2 };
 const recipeIds = ['ai-30sec-shorts', 'vrew-lecture-edit', 'flow-premiere-shortform', 'notebooklm-study-pack', 'ai-studio-vercel-deploy', 'youtube-first-upload'];
+const videoLearningPaths = [
+  { title: '영상 제작 추천 학습 경로', to: '/obs', steps: ['OBS 화면 녹화', 'Vrew 자동 자막', 'Premiere 편집', 'YouTube 업로드'], description: '프로그램 강의와 시연 영상을 화면·소리 테스트부터 업로드까지 완성합니다.' },
+  { title: 'AI 숏폼 추천 학습 경로', to: '/shortform', steps: ['기획', '대본', 'Flow', 'Vrew', 'Premiere', '마케팅'], description: '촬영 여부와 관계없이 한 가지 메시지가 분명한 30초 영상을 만듭니다.' },
+  { title: '시네마틱 영상 추천 학습 경로', to: '/cinematic', steps: ['로그라인', '스토리보드', 'AI 이미지·영상', 'Suno', 'Premiere', 'After Effects'], description: '이야기와 감정을 설계해 오리지널 가상 영화 티저까지 연결합니다.' },
+];
+const videoProjectIds = ['project-obs-lecture', 'project-ai-info-shortform', 'project-ai-character-shortform', 'project-original-movie-teaser', 'project-class-promo-reels'];
+const popularVideoContent = [
+  { title: 'OBS 화면 녹화', description: '전체 화면과 프로그램 창을 목적에 맞게 녹화합니다.', to: '/tips/obs-display-capture' },
+  { title: 'Vrew 자동 자막', description: '말을 글자로 바꾸고 오타와 줄바꿈을 정리합니다.', to: '/tips/vrew-auto-caption' },
+  { title: '숏폼 후킹 공식', description: '첫 1~3초에 다음 장면을 볼 이유를 만듭니다.', to: '/tips/marketing-hook-library' },
+  { title: '시네마틱 구도', description: '카메라 거리로 감정과 중요한 단서를 전달합니다.', to: '/tips/cinematic-shot-medium-close' },
+  { title: '가상 영화 티저', description: '오리지널 영화의 30·45초 티저 구조를 만듭니다.', to: '/tips/virtual-movie-teaser-structure' },
+  { title: 'Suno 영화 음악', description: '티저의 시작, 고조, 정적과 마지막 타이틀을 설계합니다.', to: '/prompts?search=Suno%20영화%20티저%20음악' },
+  { title: '숏폼 업로드 체크리스트', description: '화면, 오디오, 권리와 업로드 정보를 최종 확인합니다.', to: '/tips/marketing-upload-checklist' },
+];
 
 function getFieldCount(id) {
   if (id === 'ai') return aiTips.length + tools.filter((tool) => tool.category.startsWith('AI')).length;
@@ -26,6 +41,7 @@ function getFieldCount(id) {
 export default function Home() {
   const popularTools = popularToolIds.map((id) => tools.find((tool) => tool.id === id)).filter(Boolean);
   const popularRecipes = recipeIds.map((id) => recipes.find((recipe) => recipe.id === id)).filter(Boolean);
+  const videoProjects = videoProjectIds.map((id) => recipes.find((recipe) => recipe.id === id)).filter(Boolean);
 
   return (
     <div className="page-shell">
@@ -72,6 +88,46 @@ export default function Home() {
               </div>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="section-gap">
+        <SectionTitle eyebrow="Video Learning Paths" title="영상 제작을 결과물까지 연결하는 세 가지 경로" description="화면 녹화, AI 숏폼, 시네마틱 영상 중 필요한 결과물에서 시작하세요." />
+        <div className="grid gap-4 lg:grid-cols-3">
+          {videoLearningPaths.map((path) => (
+            <Link key={path.title} to={path.to} className="card group flex min-h-64 flex-col p-5">
+              <Clapperboard className="h-5 w-5 text-violet" />
+              <h2 className="mt-5 text-lg font-black text-white group-hover:text-blue-200">{path.title}</h2>
+              <p className="mt-3 text-sm leading-7 text-muted">{path.description}</p>
+              <p className="mt-auto pt-5 text-xs leading-6 text-slate-500">{path.steps.join(' → ')}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="section-gap grid gap-10 xl:grid-cols-2">
+        <div>
+          <SectionTitle eyebrow="Class Projects" title="추천 수업 프로젝트" description="한 편의 완성 결과물을 기준으로 도구와 작업 순서를 익힙니다." />
+          <div className="divide-y divide-white/10 border-y border-white/10">
+            {videoProjects.map((recipe) => (
+              <Link key={recipe.id} to={`/recipes/${recipe.id}`} className="group flex items-center gap-4 py-4">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-xs font-black text-cyan">{recipe.icon}</span>
+                <span className="min-w-0 flex-1"><strong className="block text-sm text-white group-hover:text-blue-200">{recipe.title}</strong><span className="mt-1 block truncate text-xs text-slate-500">{recipe.result}</span></span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-slate-600" />
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div>
+          <SectionTitle eyebrow="Popular Video Content" title="지금 많이 찾는 영상 콘텐츠" description="수업에서 자주 다시 확인하는 핵심 기능과 체크리스트입니다." />
+          <div className="grid gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 sm:grid-cols-2">
+            {popularVideoContent.map((item) => (
+              <Link key={item.title} to={item.to} className="group min-h-32 bg-panel p-4 transition hover:bg-card">
+                <strong className="text-sm text-white group-hover:text-blue-200">{item.title}</strong>
+                <p className="mt-2 text-xs leading-6 text-slate-500">{item.description}</p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

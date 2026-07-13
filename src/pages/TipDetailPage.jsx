@@ -24,7 +24,11 @@ export default function TipDetailPage() {
   ).slice(0, 3);
   const relatedPrompts = prompts.filter((prompt) => tip.relatedPrompts?.includes(prompt.id)).slice(0, 4);
   const relatedRecipes = recipes.filter((recipe) => tip.relatedRecipes?.includes(recipe.id) || recipe.relatedTips?.includes(tip.id)).slice(0, 4);
-  const relatedTools = tools.filter((tool) => tip.program.includes(tool.name) || tool.name.includes(tip.program)).slice(0, 4);
+  const relatedTools = tools.filter((tool) =>
+    tip.program.includes(tool.name)
+    || tool.name.includes(tip.program)
+    || tip.toolsNeeded?.some((name) => name.includes(tool.name) || tool.name.includes(name)),
+  ).slice(0, 4);
 
   return (
     <DetailLayout
@@ -36,6 +40,7 @@ export default function TipDetailPage() {
       contentKey={typeLabel + ':' + tip.id}
       reviewedAt={tip.reviewedAt || tip.updatedAt}
     >
+      <DetailSection title="완성 결과물과 예상 시간"><p>{tip.result || tip.summary}</p><p className="mt-3 text-slate-500">예상 소요 시간 {tip.estimatedTime}</p></DetailSection>
       <DetailSection title="언제 사용하는가"><p>{tip.whenToUse}</p></DetailSection>
       <DetailSection title="준비물 또는 필요한 도구"><DetailList items={tip.toolsNeeded || tip.required} /></DetailSection>
       <DetailSection title="핵심 개념"><p>{tip.concept}</p></DetailSection>
@@ -44,6 +49,7 @@ export default function TipDetailPage() {
       <DetailSection title="해결 방법"><DetailList items={tip.solutions} /></DetailSection>
       <DetailSection title="학생들이 자주 하는 실수"><DetailList items={tip.studentMistakes || tip.mistakes} /></DetailSection>
       <DetailSection title="강사 팁"><p>{tip.teacherTip || tip.hotTip}</p></DetailSection>
+      {tip.checklist?.length > 0 && <DetailSection title="최종 체크리스트"><DetailList items={tip.checklist} /></DetailSection>}
       {relatedPrompts.length > 0 && (
         <DetailSection title="관련 프롬프트">
           <div className="detail-link-list">{relatedPrompts.map((prompt) => <Link key={prompt.id} to={'/prompts?search=' + encodeURIComponent(prompt.title)}><strong>{prompt.title}</strong><span>{prompt.description}</span></Link>)}</div>

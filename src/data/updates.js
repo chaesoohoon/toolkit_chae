@@ -1,6 +1,33 @@
 // Recent updates shown on the home page.
 export const updates = [
   {
+    id: 'u-video-curriculum',
+    title: 'OBS·AI 숏폼·시네마틱·가상 영화 티저·마케팅 학습 체계 추가',
+    type: '영상 제작',
+    status: '신규',
+    date: '2026.07.13',
+    reviewedAt: '2026.07',
+    href: '/video',
+  },
+  {
+    id: 'u-obs-course',
+    title: 'OBS 기본 설정·오디오·문제 해결·실전 레시피 48개 추가',
+    type: 'OBS Studio',
+    status: '신규',
+    date: '2026.07.13',
+    reviewedAt: '2026.07',
+    href: '/obs',
+  },
+  {
+    id: 'u-cinematic-teaser',
+    title: '시네마틱 구도와 오리지널 가상 영화 티저 프로젝트 추가',
+    type: '시네마틱 영상',
+    status: '신규',
+    date: '2026.07.13',
+    reviewedAt: '2026.07',
+    href: '/cinematic',
+  },
+  {
     id: 'u-vrew-workflow',
     title: 'Vrew 자동 자막부터 Premiere 연계까지 12단계 추가',
     type: '영상 팁',

@@ -7,7 +7,9 @@ AI, 그래픽디자인, 영상 제작, 바이브코딩을 수업과 실무 결�
 ## 주요 기능
 
 - AI·그래픽디자인·영상·바이브코딩 분야별 학습
-- Vrew 12단계, NotebookLM 복습 묶음, YouTube 시작 흐름
+- OBS Studio 48개 복습 카드와 녹화·오디오·문제 해결 레시피
+- AI 숏폼, 촬영 없는 영상, 시네마틱 영상, 오리지널 가상 영화 티저, 숏폼 마케팅 과정
+- Vrew 12단계, NotebookLM 복습 묶음, YouTube 채널·업로드·성과 흐름
 - Google AI Studio·GitHub·Vercel·Codex 바이브코딩 경로
 - 도구·팁·프롬프트·레시피·사이트·자료실 통합 검색
 - Ctrl+K / Cmd+K 검색과 상세 필터
@@ -40,12 +42,19 @@ npm run build
 npm run preview
 ~~~
 
+이 저장소는 `pnpm-lock.yaml`도 제공한다. pnpm 사용 시 `pnpm install`, `pnpm run dev`, `pnpm run build`를 같은 방식으로 실행할 수 있다. 데이터 ID와 관련 링크만 먼저 검사하려면 `npm run validate:data` 또는 `pnpm run validate:data`를 사용한다.
+
 ## 주요 라우트
 
 - /: 홈
 - /ai: AI 활용
 - /graphic: 그래픽디자인
 - /video: 영상 제작
+- /obs: OBS Studio 화면 녹화·오디오·문제 해결
+- /shortform: AI 숏폼 제작 전체 흐름
+- /cinematic: 시네마틱 영상과 오리지널 가상 영화 티저
+- /shortform-marketing: 숏폼 기획·업로드·성과 분석
+- /youtube: 유튜브 채널과 영상·쇼츠 업로드
 - /vibe-coding: 바이브코딩
 - /tools, /tools/:id: 도구 목록과 상세
 - /prompts: 프롬프트
@@ -67,6 +76,12 @@ npm run preview
 - 새 도구 묶음: src/data/toolAdditions.js
 - 새 그래픽 팁: src/data/graphicTipAdditions.js
 - 새 영상 팁: src/data/videoTipAdditions.js
+- OBS 팁: src/data/obsTips.js
+- AI 숏폼 팁: src/data/shortformTips.js
+- 시네마틱·가상 영화 팁: src/data/cinematicTips.js
+- 숏폼 마케팅 팁: src/data/marketingTips.js
+- 영상 프롬프트: src/data/videoPromptAdditions.js
+- 영상 레시피·수업 프로젝트: src/data/videoProjects.js
 - 새 프롬프트: src/data/promptAdditions.js
 - 새 레시피: src/data/recipeAdditions.js
 
@@ -99,7 +114,7 @@ VITE_CONTACT_ENDPOINT를 설정하면 같은 서비스 파일에서 Formspree, W
 1. GitHub 저장소를 Vercel 프로젝트에 연결한다.
 2. Framework Preset은 Vite, Build Command는 npm run build, Output Directory는 dist를 사용한다.
 3. 필요한 경우 환경변수를 등록한다.
-4. 배포 후 /contact, /vibe-coding, /tools/vrew, 존재하지 않는 주소를 직접 연다.
+4. 배포 후 /obs, /shortform, /cinematic, /shortform-marketing, /youtube, /contact, /tools/vrew와 존재하지 않는 주소를 직접 연다.
 
 vercel.json이 모든 앱 경로를 index.html로 연결하므로 상세 주소 새로고침에서도 React Router가 동작한다. 배포 환경의 공개 URL을 사용해 scripts/generate-sitemap.mjs가 sitemap을 만들고 robots에 연결한다.
 
@@ -122,7 +137,7 @@ scripts/        빌드 전 sitemap 생성
 - 도구 가격과 무료 제공량을 확인 없이 숫자로 단정하지 않는다.
 - 최근 검토일을 등록일과 구분한다.
 - .env와 비밀값을 GitHub에 올리지 않는다.
-- 변경 후 npm run build와 1440px, 768px, 390px 화면을 확인한다.
+- 변경 후 데이터 검증과 프로덕션 빌드를 실행하고 1440px, 1024px, 768px, 390px 화면을 확인한다.
 - 문의는 서버 API가 설정되지 않으면 mailto 방식이라는 점을 유지한다.
 
 상세 작업 원칙은 AGENTS.md를 따른다.

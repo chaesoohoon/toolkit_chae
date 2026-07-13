@@ -1,5 +1,5 @@
-import { Search, SlidersHorizontal } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { ChevronDown, Search, SlidersHorizontal } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Badge from '../components/Badge.jsx';
 import PageMeta from '../components/PageMeta.jsx';
@@ -9,7 +9,8 @@ import useStoredSet from '../hooks/useStoredSet.js';
 
 const types = ['전체', ...new Set(contentIndex.map((item) => item.type))];
 const difficulties = ['전체', '초급', '중급', '고급'];
-const programs = ['전체', 'ChatGPT', 'Gemini', 'NotebookLM', 'Flow', 'Vrew', 'Premiere Pro', 'After Effects', 'Photoshop', 'Illustrator', 'InDesign', 'Google AI Studio', 'GitHub', 'Vercel', 'Codex'];
+const programs = ['전체', 'OBS Studio', 'AI 숏폼', '시네마틱 영상', '숏폼 마케팅', 'YouTube Studio', 'Suno', 'Vrew', 'Premiere Pro', 'Flow', 'ChatGPT', 'Gemini', 'NotebookLM', 'After Effects', 'CapCut', '클로바더빙', 'Photoshop', 'Illustrator', 'InDesign', 'Google AI Studio', 'GitHub', 'Vercel', 'Codex'];
+const topics = ['전체', 'OBS Studio', 'AI 숏폼', '시네마틱', '영화 티저', '숏폼 마케팅', 'YouTube', '프로젝트형', '무료 도구', '촬영 없이 제작'];
 
 export default function SearchPage() {
   const [searchParams] = useSearchParams();
@@ -17,10 +18,12 @@ export default function SearchPage() {
   const [type, setType] = useState('전체');
   const [difficulty, setDifficulty] = useState('전체');
   const [program, setProgram] = useState('전체');
+  const [topic, setTopic] = useState('전체');
   const [freeOnly, setFreeOnly] = useState(false);
   const [popularOnly, setPopularOnly] = useState(false);
   const [newOnly, setNewOnly] = useState(false);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(30);
   const favorites = useStoredSet('favorites');
 
   const results = useMemo(() => {
@@ -30,13 +33,23 @@ export default function SearchPage() {
       const matchesType = type === '전체' || item.type === type;
       const matchesDifficulty = difficulty === '전체' || item.difficulty === difficulty;
       const matchesProgram = program === '전체' || item.program.includes(program) || item.title.includes(program);
+      const normalizedTopic = topic.normalize('NFKC').toLocaleLowerCase('ko-KR');
+      const matchesTopic = topic === '전체'
+        || (topic === '프로젝트형' && item.projectType === '프로젝트형')
+        || (topic === '무료 도구' && item.pricing.includes('무료'))
+        || (topic === '촬영 없이 제작' && item.shootingFree)
+        || item.searchText.includes(normalizedTopic);
       const matchesFree = !freeOnly || item.pricing.includes('무료');
       const matchesPopular = !popularOnly || item.popular;
-      const matchesNew = !newOnly || item.updatedAt === '2026.07';
+      const matchesNew = !newOnly || item.isNew;
       const matchesFavorite = !favoritesOnly || favorites.has(item.id);
-      return matchesQuery && matchesType && matchesDifficulty && matchesProgram && matchesFree && matchesPopular && matchesNew && matchesFavorite;
+      return matchesQuery && matchesType && matchesDifficulty && matchesProgram && matchesTopic && matchesFree && matchesPopular && matchesNew && matchesFavorite;
     });
-  }, [difficulty, favorites.items, favoritesOnly, freeOnly, newOnly, popularOnly, program, query, type]);
+  }, [difficulty, favorites.items, favoritesOnly, freeOnly, newOnly, popularOnly, program, query, topic, type]);
+
+  useEffect(() => setVisibleCount(30), [difficulty, favoritesOnly, freeOnly, newOnly, popularOnly, program, query, topic, type]);
+
+  const visibleResults = results.slice(0, visibleCount);
 
   return (
     <div className="page-shell">
@@ -50,12 +63,13 @@ export default function SearchPage() {
       <section className="mt-8 rounded-lg border border-white/10 bg-panel p-4 md:p-5" aria-label="검색 필터">
         <label className="relative block" htmlFor="site-search">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" />
-          <input id="site-search" className="min-h-12 w-full rounded-lg border border-white/10 bg-base pl-12 pr-4 text-sm text-white outline-none focus:border-blue-300/50" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Vrew, 레이어 마스크, 쇼츠, 환경변수 검색" />
+          <input id="site-search" className="min-h-12 w-full rounded-lg border border-white/10 bg-base pl-12 pr-4 text-sm text-white outline-none focus:border-blue-300/50" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="OBS, 화면 녹화, 쇼츠, 시네마틱, 영화 티저, 후킹 검색" />
         </label>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <label className="filter-select">콘텐츠 종류<select value={type} onChange={(event) => setType(event.target.value)}>{types.map((item) => <option key={item}>{item}</option>)}</select></label>
           <label className="filter-select">난이도<select value={difficulty} onChange={(event) => setDifficulty(event.target.value)}>{difficulties.map((item) => <option key={item}>{item}</option>)}</select></label>
           <label className="filter-select">프로그램<select value={program} onChange={(event) => setProgram(event.target.value)}>{programs.map((item) => <option key={item}>{item}</option>)}</select></label>
+          <label className="filter-select">영상 분야<select value={topic} onChange={(event) => setTopic(event.target.value)}>{topics.map((item) => <option key={item}>{item}</option>)}</select></label>
         </div>
         <div className="mt-4 flex flex-wrap gap-4 text-sm text-slate-300">
           <label className="filter-check"><input type="checkbox" checked={freeOnly} onChange={(event) => setFreeOnly(event.target.checked)} />무료 사용 가능</label>
@@ -72,7 +86,7 @@ export default function SearchPage() {
 
       {results.length > 0 ? (
         <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {results.map((item) => (
+          {visibleResults.map((item) => (
             <article key={item.id} className="card flex flex-col p-5">
               <div className="flex flex-wrap gap-2"><Badge variant="cyan">{item.type}</Badge><Badge>{item.category}</Badge></div>
               <h2 className="mt-4 text-lg font-bold text-white"><Link to={item.href} className="hover:text-blue-300">{item.title}</Link></h2>
@@ -84,6 +98,11 @@ export default function SearchPage() {
         </div>
       ) : (
         <div className="empty-panel mt-6"><p className="font-bold text-white">조건에 맞는 콘텐츠가 없습니다.</p><p className="mt-2 text-sm text-slate-400">검색어를 줄이거나 필터를 해제해 보세요.</p></div>
+      )}
+      {visibleCount < results.length && (
+        <button type="button" className="btn-outline mx-auto mt-6" onClick={() => setVisibleCount((count) => count + 30)}>
+          검색 결과 더 보기 <ChevronDown className="h-4 w-4" />
+        </button>
       )}
     </div>
   );

@@ -17,6 +17,15 @@ export const primaryNav = [
   { label: '도구 모음', to: '/tools' },
 ];
 
+export const videoNav = [
+  { label: '영상 제작 기초', to: '/video' },
+  { label: 'OBS Studio', to: '/obs' },
+  { label: 'AI 숏폼', to: '/shortform' },
+  { label: '시네마틱 영상', to: '/cinematic' },
+  { label: '숏폼 마케팅', to: '/shortform-marketing' },
+  { label: '유튜브 운영', to: '/youtube' },
+];
+
 export const secondaryNav = [
   { label: '프롬프트', to: '/prompts' },
   { label: '작업 레시피', to: '/recipes' },
@@ -56,8 +65,8 @@ export const learningFields = [
     icon: 'Clapperboard',
     accent: 'violet',
     description: 'Vrew, Premiere Pro, After Effects, CapCut을 연결해 숏폼과 강의 영상을 만듭니다.',
-    programs: ['Vrew', 'Premiere Pro', 'After Effects', 'CapCut', 'YouTube Studio'],
-    topics: ['자동 자막', '컷 편집', '키프레임', '쇼츠 비율', 'MP4 내보내기'],
+    programs: ['OBS Studio', 'Vrew', 'Premiere Pro', 'After Effects', 'Flow', 'YouTube Studio'],
+    topics: ['화면 녹화', 'AI 숏폼', '시네마틱 영상', '자동 자막', '업로드와 성과 분석'],
   },
   {
     id: 'vibe',
@@ -72,6 +81,7 @@ export const learningFields = [
 ];
 
 export const popularToolIds = [
+  'obs-studio',
   'chatgpt',
   'gemini',
   'notebooklm',

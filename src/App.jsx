@@ -10,12 +10,15 @@ const FavoritesPage = lazy(() => import('./pages/FavoritesPage.jsx'));
 const GraphicPage = lazy(() => import('./pages/GraphicPage.jsx'));
 const Home = lazy(() => import('./pages/Home.jsx'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'));
+const ObsPage = lazy(() => import('./pages/ObsPage.jsx'));
 const PortfolioPage = lazy(() => import('./pages/PortfolioPage.jsx'));
 const PromptsPage = lazy(() => import('./pages/PromptsPage.jsx'));
 const RecipeDetailPage = lazy(() => import('./pages/RecipeDetailPage.jsx'));
 const RecipesPage = lazy(() => import('./pages/RecipesPage.jsx'));
 const ResourcesPage = lazy(() => import('./pages/ResourcesPage.jsx'));
 const SearchPage = lazy(() => import('./pages/SearchPage.jsx'));
+const ShortformPage = lazy(() => import('./pages/ShortformPage.jsx'));
+const ShortformMarketingPage = lazy(() => import('./pages/ShortformMarketingPage.jsx'));
 const SiteDetailPage = lazy(() => import('./pages/SiteDetailPage.jsx'));
 const SitesPage = lazy(() => import('./pages/SitesPage.jsx'));
 const SourcesPage = lazy(() => import('./pages/SourcesPage.jsx'));
@@ -23,7 +26,9 @@ const TipDetailPage = lazy(() => import('./pages/TipDetailPage.jsx'));
 const ToolDetailPage = lazy(() => import('./pages/ToolDetailPage.jsx'));
 const ToolsPage = lazy(() => import('./pages/ToolsPage.jsx'));
 const VideoPage = lazy(() => import('./pages/VideoPage.jsx'));
+const CinematicPage = lazy(() => import('./pages/CinematicPage.jsx'));
 const VibeCodingPage = lazy(() => import('./pages/VibeCodingPage.jsx'));
+const YouTubePage = lazy(() => import('./pages/YouTubePage.jsx'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -54,6 +59,11 @@ export default function App() {
             <Route path="/sources" element={<SourcesPage />} />
             <Route path="/graphic" element={<GraphicPage />} />
             <Route path="/video" element={<VideoPage />} />
+            <Route path="/obs" element={<ObsPage />} />
+            <Route path="/shortform" element={<ShortformPage />} />
+            <Route path="/cinematic" element={<CinematicPage />} />
+            <Route path="/shortform-marketing" element={<ShortformMarketingPage />} />
+            <Route path="/youtube" element={<YouTubePage />} />
             <Route path="/vibe-coding" element={<VibeCodingPage />} />
             <Route path="/vibe" element={<Navigate to="/vibe-coding" replace />} />
             <Route path="/recipes" element={<RecipesPage />} />

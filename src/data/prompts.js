@@ -1,4 +1,5 @@
 import { promptAdditions } from './promptAdditions.js';
+import { videoPromptAdditions } from './videoPromptAdditions.js';
 
 // Prompt data schema:
 // prompt is copied by the "프롬프트 복사" button. Keep placeholders visible for students to fill in.
@@ -22,6 +23,30 @@ export const promptCategories = [
   'NotebookLM',
   '바이브코딩',
   '유튜브',
+  'OBS 강의 기획',
+  'AI 숏폼 아이디어',
+  '숏폼 후킹 문구',
+  '15초 대본',
+  '30초 대본',
+  '60초 대본',
+  '컷별 스토리보드',
+  'AI 이미지 장면 프롬프트',
+  'AI 영상 움직임 프롬프트',
+  '시네마틱 장면',
+  '가상 영화 기획',
+  '영화 제목',
+  '영화 로그라인',
+  '영화 티저 대본',
+  '캐릭터 시트',
+  '영화 타이틀',
+  'Suno 영화 음악',
+  '숏폼 제목',
+  '숏폼 설명글',
+  '숏폼 해시태그',
+  '댓글 유도',
+  '강의 홍보',
+  '제품 홍보',
+  '성과 분석',
   '카카오톡 공유 요약',
 ];
 
@@ -423,7 +448,7 @@ Premiere에서 스톱모션처럼 사용할 수 있게 각 자세가 구분되�
   },
 ];
 
-prompts.push(...promptAdditions);
+prompts.push(...promptAdditions, ...videoPromptAdditions);
 
 prompts.push(
   {
