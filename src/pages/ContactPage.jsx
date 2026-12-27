@@ -86,7 +86,6 @@ export default function ContactPage() {
     <div className="page-shell">
       <PageMeta title="문의하기" description="채수훈 클래스 AI·디자인·영상·바이브코딩 교육 및 프로젝트 문의" />
       <section className="page-hero pb-8">
-        <p className="eyebrow"><Mail className="h-4 w-4" /> Contact</p>
         <h1>채수훈에게 문의하기</h1>
         <p>AI · 디자인 · 영상 · 바이브코딩 교육 및 프로젝트 문의를 남겨주세요.</p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -110,7 +109,7 @@ export default function ContactPage() {
 
       <section className="section-gap grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
         <form className="form-panel" noValidate onSubmit={handleSubmit}>
-          <div className="mb-7"><h2 className="text-2xl font-bold text-white">문의 내용 작성</h2><p className="mt-2 text-sm leading-7 text-slate-400"><span className="text-blue-300">*</span> 표시는 필수 입력입니다.</p></div>
+          <div className="mb-7"><h2 className="text-2xl font-bold text-ink">문의 내용 작성</h2><p className="mt-2 text-sm leading-7 text-muted"><span className="text-accent">*</span> 표시는 필수 입력입니다.</p></div>
           <div className="grid gap-5 md:grid-cols-2">
             <label className="field-label" htmlFor="name">이름 또는 기관명 <span>*</span><input id="name" name="name" value={values.name} onChange={update} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} /><FieldError id="name-error">{errors.name}</FieldError></label>
             <label className="field-label" htmlFor="email">회신받을 이메일 <span>*</span><input id="email" name="email" type="email" value={values.email} onChange={update} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} /><FieldError id="email-error">{errors.email}</FieldError></label>
@@ -122,7 +121,7 @@ export default function ContactPage() {
             <label className="field-label md:col-span-2" htmlFor="subject">문의 제목 <span>*</span><input id="subject" name="subject" value={values.subject} onChange={update} aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? 'subject-error' : undefined} /><FieldError id="subject-error">{errors.subject}</FieldError></label>
             <label className="field-label md:col-span-2" htmlFor="message">상세 내용 <span>*</span><textarea id="message" name="message" rows="8" value={values.message} onChange={update} placeholder="교육 대상, 원하는 결과, 현재 상황을 함께 적어주시면 확인에 도움이 됩니다." aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'message-error' : undefined} /><FieldError id="message-error">{errors.message}</FieldError></label>
           </div>
-          <label className="mt-5 flex items-start gap-3 text-sm leading-6 text-slate-300" htmlFor="agree"><input id="agree" name="agree" type="checkbox" checked={values.agree} onChange={update} className="mt-1 h-5 w-5" /><span>문의 회신을 위해 입력한 개인정보를 이메일로 제공하는 것에 동의합니다. <span className="text-blue-300">*</span></span></label>
+          <label className="mt-5 flex items-start gap-3 text-sm leading-6 text-soft" htmlFor="agree"><input id="agree" name="agree" type="checkbox" checked={values.agree} onChange={update} className="mt-1 h-5 w-5" /><span>문의 회신을 위해 입력한 개인정보를 이메일로 제공하는 것에 동의합니다. <span className="text-accent">*</span></span></label>
           <FieldError id="agree-error">{errors.agree}</FieldError>
           {notice && <p className="form-notice" role="status">{notice}</p>}
           <div className="mt-6 flex flex-wrap gap-3">
@@ -133,8 +132,8 @@ export default function ContactPage() {
         </form>
 
         <aside className="space-y-4 lg:sticky lg:top-24">
-          <div className="info-panel"><h2 className="font-bold text-white">전송 방식 안내</h2><p className="mt-3 text-sm leading-7 text-slate-400">현재는 서버에 저장하지 않고 기본 이메일 프로그램을 엽니다. 메일 앱에서 받는 사람과 내용을 확인한 뒤 직접 전송해 주세요.</p></div>
-          <div className="info-panel"><h2 className="font-bold text-white">메일 앱이 열리지 않나요?</h2><p className="mt-3 text-sm leading-7 text-slate-400">문의 내용을 복사해 사용 중인 이메일 서비스에 붙여넣거나 아래 버튼으로 직접 메일을 작성할 수 있습니다.</p><a className="btn-outline mt-4 w-full" href={mailto}><Mail className="h-4 w-4" />직접 이메일 보내기</a></div>
+          <div className="info-panel"><h2 className="font-bold text-ink">전송 방식 안내</h2><p className="mt-3 text-sm leading-7 text-muted">현재는 서버에 저장하지 않고 기본 이메일 프로그램을 엽니다. 메일 앱에서 받는 사람과 내용을 확인한 뒤 직접 전송해 주세요.</p></div>
+          <div className="info-panel"><h2 className="font-bold text-ink">메일 앱이 열리지 않나요?</h2><p className="mt-3 text-sm leading-7 text-muted">문의 내용을 복사해 사용 중인 이메일 서비스에 붙여넣거나 아래 버튼으로 직접 메일을 작성할 수 있습니다.</p><a className="btn-outline mt-4 w-full" href={mailto}><Mail className="h-4 w-4" />직접 이메일 보내기</a></div>
         </aside>
       </section>
     </div>

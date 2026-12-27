@@ -2,19 +2,20 @@ export const CONTACT_EMAIL = 'tmxbvlem@gmail.com';
 
 export const brand = {
   name: '채수훈 클래스 툴킷',
-  tagline: 'AI · Design · Video · Vibe Coding',
-  shortDescription: '수업에서 끝나지 않는 실전 작업 아카이브',
+  tagline: '포토샵부터 AI까지, 수업 복습 도구',
+  shortDescription: '수업에서 만든 것을 집에서도 혼자 만들 수 있게',
   description:
-    'AI, 그래픽디자인, 영상 제작, 바이브코딩을 실전 중심으로 정리한 채수훈 클래스 교육 툴킷입니다.',
+    '채수훈 클래스 수강생을 위한 복습 도구. 포토샵, 일러스트, 영상, AI, 웹 실습을 한 단계씩 따라 하고 막힌 곳을 바로 찾아요.',
 };
 
+// 위쪽 메뉴. 홈까지 여섯 개를 넘기면 PC 화면에서 이름이 가려진다.
 export const primaryNav = [
   { label: '홈', to: '/' },
-  { label: 'AI 활용', to: '/ai' },
-  { label: '그래픽디자인', to: '/graphic' },
-  { label: '영상 제작', to: '/video' },
-  { label: '바이브코딩', to: '/vibe-coding' },
-  { label: '도구 모음', to: '/tools' },
+  { label: '수업 따라 하기', to: '/class' },
+  { label: '만져 보기', to: '/practice' },
+  { label: '바로 쓰는 도구', to: '/make' },
+  { label: '막혔을 때', to: '/fix' },
+  { label: 'AI 활용', to: '/claude-chatgpt' },
 ];
 
 export const videoNav = [
@@ -26,16 +27,40 @@ export const videoNav = [
   { label: '유튜브 운영', to: '/youtube' },
 ];
 
-export const secondaryNav = [
-  { label: '프롬프트', to: '/prompts' },
-  { label: '작업 레시피', to: '/recipes' },
-  { label: '자료실', to: '/resources' },
-  { label: '포트폴리오', to: '/portfolio' },
-  { label: '채수훈 소개', to: '/about' },
-  { label: '문의하기', to: '/contact' },
+// 더보기 메뉴와 전체 자료 페이지에 함께 쓴다.
+export const libraryNav = [
+  { title: 'AI와 단축키', items: [
+    { label: '클로드·챗GPT 활용법', to: '/claude-chatgpt' },
+    { label: 'AI 비서 비교', to: '/ai-agents' },
+    { label: 'AI 최신·꿀팁', to: '/ai-now' },
+    { label: '프롬프트 만들기', to: '/prompt-maker' },
+    { label: '단축키 연습', to: '/keys' },
+    { label: '단축키 표', to: '/cheatsheet' },
+  ] },
+  { title: '분야별 자료', items: [
+    { label: 'AI 팁 모음', to: '/ai' },
+    { label: '그래픽디자인', to: '/graphic' },
+    { label: '영상 제작', to: '/video' },
+    { label: '바이브코딩', to: '/vibe-coding' },
+    { label: '웹 만들기 과제', to: '/projects' },
+  ] },
+  { title: '골라 쓰는 자료', items: [
+    { label: '쉬운 말 사전', to: '/words' },
+    { label: '도구 모음', to: '/tools' },
+    { label: '프롬프트 모음', to: '/prompts' },
+    { label: '작업 레시피', to: '/recipes' },
+    { label: '자료실', to: '/resources' },
+    { label: '추천 사이트', to: '/sites' },
+    { label: '디자인 소스', to: '/sources' },
+    { label: '포트폴리오', to: '/portfolio' },
+  ] },
+  { title: '내 공간', items: [
+    { label: '내 학습함', to: '/favorites' },
+    { label: '전체 자료', to: '/library' },
+    { label: '채수훈 소개', to: '/about' },
+    { label: '문의하기', to: '/contact' },
+  ] },
 ];
-
-export const allNav = [...primaryNav, ...secondaryNav];
 
 export const learningFields = [
   {
@@ -44,8 +69,8 @@ export const learningFields = [
     to: '/ai',
     icon: 'Sparkles',
     accent: 'blue',
-    description: 'ChatGPT, Gemini, NotebookLM, Flow를 작업 순서에 맞게 활용합니다.',
-    programs: ['ChatGPT', 'Gemini', 'NotebookLM', 'Flow', 'Perplexity'],
+    description: 'ChatGPT, Gemini, Gemini Notebook, Flow를 작업 순서에 맞게 활용합니다.',
+    programs: ['ChatGPT', 'Gemini', 'Gemini Notebook', 'Flow', 'Perplexity'],
     topics: ['프롬프트 설계', '자료 요약', '이미지/영상 소스', '발표 자료', '수업 복습'],
   },
   {
@@ -146,4 +171,4 @@ export const contactTypes = [
   '기타 문의',
 ];
 
-export const reviewLabel = '최근 검토 2026.07';
+export const reviewLabel = '최근 검토 2026.12';

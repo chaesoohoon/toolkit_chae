@@ -7,8 +7,16 @@ import EmptyState from '../components/EmptyState.jsx';
 import { prompts } from '../data/prompts.js';
 import { recipes } from '../data/recipes.js';
 import { tools } from '../data/tools.js';
+import { aiChanges, checkedAt } from '../data/aiNow.js';
+import { Official } from './AiNowPage.jsx';
 
 const list = (value) => (Array.isArray(value) ? value : value ? [value] : []);
+
+// 이 도구를 쓰는 사람이 알아야 할 변경 소식
+const changeIds = {
+  chatgpt: ['custom-gpt', 'chatgpt-images', 'sora-end'], gemini: ['gem-skill', 'nano-banana-3'], notebooklm: ['gemini-notebook'], flow: ['nano-banana-3'],
+  canva: ['canva-cora'], 'adobe-firefly': ['photoshop-ai', 'adobe-assistant'], 'premiere-pro': ['adobe-assistant'], vrew: ['vrew-agent'], suno: ['suno-download'],
+};
 
 export default function ToolDetailPage() {
   const { id } = useParams();
@@ -19,11 +27,7 @@ export default function ToolDetailPage() {
   const relatedPrompts = prompts.filter((prompt) => tool.relatedPrompts?.includes(prompt.id));
   const relatedRecipes = recipes.filter((recipe) => tool.relatedRecipes?.includes(recipe.id));
   const relatedTools = tools.filter((item) => item.id !== tool.id && item.category === tool.category).slice(0, 4);
-  const solutions = [
-    '입력 조건과 결과물 형식을 더 작게 나눠 다시 시도합니다.',
-    '원본과 생성 결과를 나란히 비교해 잘못된 부분만 수정합니다.',
-    '외부 기능과 요금은 공식 사이트의 최신 안내를 확인합니다.',
-  ];
+  const changes = aiChanges.filter((item) => (changeIds[tool.id] || []).includes(item.id));
 
   return (
     <DetailLayout
@@ -36,11 +40,20 @@ export default function ToolDetailPage() {
       allowComplete={false}
       reviewedAt={tool.reviewedAt}
     >
-      <DetailSection title="언제 사용하는가">
+      {tool.now && (
+        <DetailSection title="지금 알아 둘 꿀팁">
+          <ul className="tool-now">{tool.now.tips.map(([title, body, url]) => <li key={title}><b>{title}</b><p>{body}</p><Official url={url} /></li>)}</ul>
+          {tool.now.care && <p className="tool-care"><b>조심할 점</b> {tool.now.care}</p>}
+          <p className="text-faint">공식 안내를 {checkedAt}에 읽고 정리했어요.</p>
+        </DetailSection>
+      )}
+      {changes.length > 0 && (
+        <DetailSection title="최근에 달라진 것">
+          <ul className="tool-now">{changes.map((item) => <li key={item.id}><b>{item.title}</b><p>{item.body} {item.todo}</p><Official url={item.url}>{item.source}</Official></li>)}</ul>
+        </DetailSection>
+      )}
+      <DetailSection title="언제 쓰나요">
         <DetailList items={list(tool.whenToUse).length ? list(tool.whenToUse) : [tool.useCase]} />
-      </DetailSection>
-      <DetailSection title="준비물과 시작 조건">
-        <DetailList items={[tool.name + ' 계정 또는 설치 환경', '작업 목적과 최종 결과물 형식', '원본 파일과 별도 저장 공간']} />
       </DetailSection>
       <DetailSection title="핵심 기능">
         <DetailList items={tool.coreFeatures} />
@@ -51,23 +64,20 @@ export default function ToolDetailPage() {
       <DetailSection title="수업 활용 예시">
         <DetailList items={tool.classExamples} />
       </DetailSection>
-      <DetailSection title="자주 막히는 부분과 학생 실수">
+      <DetailSection title="자주 하는 실수">
         <DetailList items={tool.studentMistakes || tool.cautions} />
-      </DetailSection>
-      <DetailSection title="해결 방법">
-        <DetailList items={solutions} />
       </DetailSection>
       <DetailSection title="강사 팁">
         <p>{tool.teacherTip}</p>
       </DetailSection>
       {relatedPrompts.length > 0 && (
         <DetailSection title="관련 프롬프트">
-          <div className="divide-y divide-white/10">
+          <div className="divide-y divide-ink/10">
             {relatedPrompts.map((prompt) => (
               <article key={prompt.id} className="py-5 first:pt-0 last:pb-0">
-                <h3 className="font-bold text-white">{prompt.title}</h3>
-                <p className="mt-2 text-slate-400">{prompt.description}</p>
-                <pre className="mt-4 max-h-48 overflow-auto rounded-lg border border-white/10 bg-base p-4 text-xs leading-6 text-slate-200"><code>{prompt.prompt}</code></pre>
+                <h3 className="font-bold text-ink">{prompt.title}</h3>
+                <p className="mt-2 text-muted">{prompt.description}</p>
+                <pre className="mt-4 max-h-48 overflow-auto rounded-lg border border-ink/10 bg-canvas p-4 text-xs leading-6 text-ink"><code>{prompt.prompt}</code></pre>
                 <CopyButton text={prompt.prompt} className="mt-4" />
               </article>
             ))}
@@ -88,7 +98,7 @@ export default function ToolDetailPage() {
           </div>
         </DetailSection>
       )}
-      <DetailSection title="최근 검토 및 기능 변경 안내">
+      <DetailSection title="공식 사이트와 확인한 날">
         <p>최근 검토 {tool.reviewedAt}. {tool.changeNotice}</p>
         {tool.url && <a className="btn-primary mt-5" href={tool.url} target="_blank" rel="noreferrer" aria-label={tool.name + ' 공식 사이트 새 창 열기'}>공식 사이트 열기 <ExternalLink className="h-4 w-4" /></a>}
       </DetailSection>

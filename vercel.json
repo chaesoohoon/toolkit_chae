@@ -1,4 +1,5 @@
 {
+  "ignoreCommand": "if [ \"$VERCEL_PROJECT_PRODUCTION_URL\" = \"toolkit-chae-fdy1.vercel.app\" ]; then exit 0; else exit 1; fi",
   "rewrites": [
     {
       "source": "/(.*)",

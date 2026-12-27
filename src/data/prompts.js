@@ -20,7 +20,7 @@ export const promptCategories = [
   '면접 준비',
   '수업 요약',
   'Vrew',
-  'NotebookLM',
+  'Gemini Notebook',
   '바이브코딩',
   '유튜브',
   'OBS 강의 기획',
@@ -423,7 +423,7 @@ Premiere에서 스톱모션처럼 사용할 수 있게 각 자세가 구분되�
     title: '수업 요약 프롬프트',
     icon: '📚',
     category: '수업 요약',
-    tool: 'NotebookLM / ChatGPT',
+    tool: 'Gemini Notebook / ChatGPT',
     purpose: '수업 내용을 복습 가능한 문서로 정리',
     description: '핵심 기능, 작업 순서, 자주 하는 실수 중심으로 수업을 다시 볼 수 있게 만듭니다.',
     prompt: `아래 수업 내용을 복습용 요약본으로 정리해줘.

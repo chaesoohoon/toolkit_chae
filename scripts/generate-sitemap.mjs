@@ -4,6 +4,9 @@ import { graphicTips } from '../src/data/graphicTips.js';
 import { recipes } from '../src/data/recipes.js';
 import { sites } from '../src/data/sites.js';
 import { tools } from '../src/data/tools.js';
+import { lessons } from '../src/data/lessons.js';
+import { labs, makers } from '../src/data/labs.js';
+import { webProjects } from '../src/data/vibeGuide.js';
 import { videoTips } from '../src/data/videoTips.js';
 
 const configuredUrl =
@@ -17,9 +20,13 @@ if (!configuredUrl) {
 }
 
 const siteUrl = configuredUrl.startsWith('http') ? configuredUrl : 'https://' + configuredUrl;
-const staticRoutes = ['/', '/ai', '/graphic', '/video', '/obs', '/shortform', '/cinematic', '/shortform-marketing', '/youtube', '/vibe-coding', '/tools', '/prompts', '/recipes', '/resources', '/portfolio', '/about', '/contact', '/search'];
+const staticRoutes = ['/', '/class', '/practice', '/make', '/keys', '/claude-chatgpt', '/ai-agents', '/fix', '/ai-now', '/prompt-maker', '/cheatsheet', '/words', '/projects', '/library', '/sites', '/sources', '/ai', '/graphic', '/video', '/obs', '/shortform', '/cinematic', '/shortform-marketing', '/youtube', '/vibe-coding', '/tools', '/prompts', '/recipes', '/resources', '/portfolio', '/about', '/contact', '/search'];
 const routes = [
   ...staticRoutes,
+  ...lessons.map((item) => '/class/' + item.id),
+  ...labs.map((item) => '/practice/' + item.id),
+  ...makers.map((item) => '/make/' + item.id),
+  ...webProjects.map((item) => '/projects/' + item.id),
   ...tools.map((item) => '/tools/' + item.id),
   ...sites.map((item) => '/sites/' + item.id),
   ...recipes.map((item) => '/recipes/' + item.id),

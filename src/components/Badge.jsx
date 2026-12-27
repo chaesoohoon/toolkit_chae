@@ -1,9 +1,9 @@
 const variants = {
-  cyan: 'border-cyan/30 bg-cyan/10 text-cyan',
+  cyan: 'border-accent/30 bg-lime/10 text-accent',
   violet: 'border-violet/30 bg-violet/10 text-violet',
-  lime: 'border-lime/30 bg-lime/10 text-lime',
-  muted: 'border-white/10 bg-white/5 text-muted',
-  success: 'border-success/30 bg-success/10 text-success',
+  lime: 'border-accent/30 bg-lime/10 text-accent',
+  muted: 'border-ink/10 bg-ink/5 text-muted',
+  success: 'border-accent/30 bg-lime/10 text-accent',
   danger: 'border-danger/30 bg-danger/10 text-danger',
 };
 

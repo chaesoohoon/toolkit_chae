@@ -19,24 +19,24 @@ export default function ResourceCard({ resource }) {
     <article className="card flex h-full flex-col p-5">
       <div className="mb-4 flex items-start justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-lg border border-white/10 bg-white/[0.06] text-xl">
+          <span className="grid h-11 w-11 place-items-center rounded-lg border border-ink/10 bg-ink/[0.06] text-xl">
             {resource.icon}
           </span>
           <div>
-            <h3 className="text-lg font-black text-slate-50">{resource.title}</h3>
+            <h3 className="text-lg font-black text-ink">{resource.title}</h3>
             <p className="text-sm text-muted">{resource.type}</p>
           </div>
         </div>
         {resource.featured && <Badge variant="lime">추천</Badge>}
       </div>
-      <p className="text-sm leading-6 text-slate-300">{resource.useCase}</p>
-      <div className="mt-4 rounded-lg border border-white/10 bg-base/55 p-4">
-        <p className="text-xs font-bold uppercase text-cyan">추천 대상</p>
+      <p className="text-sm leading-6 text-soft">{resource.useCase}</p>
+      <div className="mt-4 rounded-lg border border-ink/10 bg-canvas/55 p-4">
+        <p className="text-xs font-bold uppercase text-accent">추천 대상</p>
         <p className="mt-2 text-sm leading-6 text-muted">{resource.audience}</p>
-        <p className="mt-3 text-xs font-bold uppercase text-cyan">미리보기</p>
+        <p className="mt-3 text-xs font-bold uppercase text-accent">미리보기</p>
         <p className="mt-2 text-sm leading-6 text-muted">{resource.preview}</p>
       </div>
-      <pre className="mt-4 max-h-48 overflow-auto rounded-lg border border-cyan/15 bg-base/80 p-4 text-xs leading-6 text-slate-200">
+      <pre className="mt-4 max-h-48 overflow-auto rounded-lg border border-accent/15 bg-canvas/80 p-4 text-xs leading-6 text-ink">
         <code>{resource.template}</code>
       </pre>
       <div className="mt-4 flex flex-wrap gap-2">

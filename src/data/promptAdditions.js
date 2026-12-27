@@ -1,7 +1,7 @@
 const makePrompt = ({ id, title, category, description, whenToUse, prompt, tags, difficulty = '초급', featured = false }) => ({
   id,
   title,
-  icon: category === '바이브코딩' ? '</>' : category === 'Vrew' ? 'V' : category === 'NotebookLM' ? 'NL' : 'YT',
+  icon: category === '바이브코딩' ? '</>' : category === 'Vrew' ? 'V' : category === 'Gemini Notebook' ? 'GN' : 'YT',
   category,
   tool: tags[0],
   purpose: category,
@@ -33,12 +33,12 @@ export const promptAdditions = [
   }),
   makePrompt({
     id: 'notebooklm-study-pack',
-    title: 'NotebookLM 수업 복습 묶음 프롬프트',
-    category: 'NotebookLM',
+    title: 'Gemini Notebook 수업 복습 묶음 프롬프트',
+    category: 'Gemini Notebook',
     description: '추가한 출처만 근거로 요약, 실수 포인트, 체크리스트와 퀴즈를 만듭니다.',
-    whenToUse: '수업 PDF와 웹 자료를 NotebookLM에 넣은 뒤 시험 전 복습 자료를 만들 때 사용합니다.',
+    whenToUse: '수업 PDF와 웹 자료를 Gemini Notebook에 넣은 뒤 시험 전 복습 자료를 만들 때 사용합니다.',
     prompt: ['현재 노트북에 추가한 출처만 근거로 아래 복습 자료를 만들어줘.', '', '- 핵심 개념 10개', '- 학생들이 자주 하는 실수와 해결법', '- 시험 또는 과제 전 체크리스트', '- 객관식 퀴즈 5개와 단답형 퀴즈 5개', '- 20분 오디오 복습 자료에 들어갈 순서', '- 슬라이드 덱 8장 구성', '', '각 항목에는 확인할 수 있는 출처를 표시하고, 출처에 없는 내용은 추측하지 말아줘.'].join('\n'),
-    tags: ['NotebookLM', '수업 복습', '퀴즈', '출처'],
+    tags: ['Gemini Notebook', '수업 복습', '퀴즈', '출처'],
     featured: true,
   }),
   makePrompt({

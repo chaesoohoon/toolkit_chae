@@ -55,7 +55,7 @@ export const resources = [
     template: `AI툴 목적별 정리표
 
 글쓰기/기획: ChatGPT, Gemini, Claude
-자료정리: NotebookLM, Perplexity
+자료정리: Gemini Notebook, Perplexity
 이미지 생성: Flow, Firefly, Krea, Ideogram
 영상 소스: Flow, ElevenLabs
 영상 편집: Premiere Pro, CapCut, Clipchamp

@@ -6,11 +6,10 @@ export default function ContactCTA({ compact = false, title = 'AI · 디자인 �
     <section className={`contact-band ${compact ? 'p-5 md:p-6' : 'p-6 md:p-10'}`} aria-labelledby="contact-cta-title">
       <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div>
-          <p className="eyebrow"><Mail className="h-4 w-4" /> Education & Project</p>
-          <h2 id="contact-cta-title" className={`${compact ? 'text-xl' : 'text-2xl md:text-3xl'} mt-3 font-extrabold text-white`}>
+          <h2 id="contact-cta-title" className={`${compact ? 'text-xl' : 'text-2xl md:text-3xl'} mt-3 font-extrabold text-ink`}>
             {title}
           </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-soft">
             강의, 교육과정, 기관 출강, 실무 프로젝트와 관련한 내용을 정리해 보내주세요.
           </p>
         </div>

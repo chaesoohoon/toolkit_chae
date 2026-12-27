@@ -1,25 +1,18 @@
+import { useState } from 'react';
+import Chips from './learn/Chips.jsx';
+
+const LIMIT = 12;
+
+// 분류가 많은 페이지에서는 앞의 것만 보여 주고 나머지는 펼친다.
 export default function FilterTabs({ items, active, onChange }) {
+  const [open, setOpen] = useState(false);
+  const long = items.length > LIMIT + 3;
+  const shown = !long || open ? items : items.slice(0, LIMIT);
+  const list = shown.includes(active) || !items.includes(active) ? shown : [...shown, active];
   return (
-    <div className="-mx-4 overflow-x-auto px-4 pb-2">
-      <div className="flex min-w-max gap-2">
-        {items.map((item) => {
-          const isActive = item === active;
-          return (
-            <button
-              key={item}
-              type="button"
-              onClick={() => onChange(item)}
-              className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
-                isActive
-                  ? 'border-cyan/60 bg-cyan/15 text-cyan shadow-glow'
-                  : 'border-white/10 bg-white/[0.04] text-muted hover:border-white/20 hover:text-slate-50'
-              }`}
-            >
-              {item}
-            </button>
-          );
-        })}
-      </div>
+    <div>
+      <Chips items={list} active={active} onChange={onChange} label="분류 고르기" />
+      {long && <button type="button" className="more-chips" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? '분류 접기' : `분류 ${items.length - LIMIT}개 더 보기`}</button>}
     </div>
   );
 }

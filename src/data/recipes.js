@@ -229,7 +229,7 @@ export const recipes = [
     icon: '📚',
     category: '수업 요약',
     result: '복습용 요약 문서',
-    tools: ['NotebookLM', 'ChatGPT', 'Google Docs'],
+    tools: ['Gemini Notebook', 'ChatGPT', 'Google Docs'],
     difficulty: '초급',
     estimatedTime: '30분',
     summary: '수업 필기와 자료를 복습 가능한 체크리스트 형태로 바꿉니다.',

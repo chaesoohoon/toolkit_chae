@@ -25,15 +25,10 @@ export default function GraphicPage() {
   return (
     <div className="page-shell">
       <PageMeta title="그래픽디자인" />
-      <SectionTitle
-        eyebrow="Graphic Design"
+      <SectionTitle as="h1"
         title="그래픽 디자인"
         description="포토샵, 일러스트, 인디자인에서 자주 쓰는 기능을 작업 상황별로 다시 정리했습니다. 기능 이름보다 중요한 건 어디에 써먹는지 아는 것입니다."
       />
-      <div className="mb-6 flex flex-wrap gap-2">
-        <Badge variant="lime">Photoshop · Illustrator · InDesign</Badge>
-        <Badge variant="cyan">최근 검토 2026.07</Badge>
-      </div>
       <div className="space-y-4">
         <SearchBar value={query} onChange={setQuery} placeholder="누끼, 마스크, 펜툴, GTQid, 포트폴리오 검색" />
         <FilterTabs items={graphicCategories} active={category} onChange={setCategory} />

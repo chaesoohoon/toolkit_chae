@@ -26,16 +26,10 @@ export default function SitesPage() {
   return (
     <div className="page-shell">
       <PageMeta title="유용한 사이트" />
-      <SectionTitle
-        eyebrow="Useful Sites"
+      <SectionTitle as="h1"
         title="유용한 사이트 모음"
         description="디자인, AI, 영상, 폰트, 이미지, 목업, 아이콘, 포트폴리오 제작에 바로 써먹을 수 있는 사이트를 목적별로 정리했습니다."
       />
-      <div className="mb-6 flex flex-wrap gap-2">
-        <Badge variant="lime">사이트 열기</Badge>
-        <Badge variant="cyan">상업적 사용 주의사항</Badge>
-        <Badge variant="violet">수업 활용 예시 포함</Badge>
-      </div>
       <div className="space-y-4">
         <SearchBar value={query} onChange={setQuery} placeholder="폰트, 목업, 무료 이미지, 효과음, Flow, 포트폴리오 검색" />
         <FilterTabs items={siteCategories} active={category} onChange={setCategory} />

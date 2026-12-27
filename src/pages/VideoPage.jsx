@@ -6,6 +6,7 @@ import FilterTabs from '../components/FilterTabs.jsx';
 import SearchBar from '../components/SearchBar.jsx';
 import VideoTipCard from '../components/VideoTipCard.jsx';
 import { videoCategories, videoTips } from '../data/videoTips.js';
+import { videoNav } from '../data/siteConfig.js';
 import { videoCourses } from '../data/videoCourses.js';
 import ContactCTA from '../components/ContactCTA.jsx';
 import PageMeta from '../components/PageMeta.jsx';
@@ -34,23 +35,21 @@ export default function VideoPage() {
     <div className="page-shell">
       <PageMeta title="영상 제작" />
       <header className="page-heading">
-        <p className="eyebrow"><Clapperboard className="h-4 w-4" /> Video Design</p>
         <h1>영상 제작 학습 허브</h1>
         <p>OBS 화면 녹화부터 AI 숏폼, 시네마틱 영상, 가상 영화 티저, 마케팅과 유튜브 운영까지 기획·제작·업로드·분석의 전체 흐름을 연결합니다.</p>
       </header>
-      <div className="mb-6 rounded-lg border border-lime/20 bg-lime/10 p-4 text-sm leading-7 text-slate-200">
-        <span className="font-black text-lime">핵심 흐름</span> ChatGPT → Flow → Vrew·클로바더빙 → Premiere Pro → Vrew·CapCut → YouTube Studio.
+      <div className="my-6 rounded-lg border border-accent/20 bg-lime/10 p-4 text-sm leading-7 text-ink">
+        <span className="font-black text-accent">핵심 흐름</span> ChatGPT → Flow → Vrew·클로바더빙 → Premiere Pro → Vrew·CapCut → YouTube Studio.
         자동 생성 결과보다 자막, 컷, 오디오와 모바일 최종 확인을 중요하게 다룹니다.
       </div>
       <section className="mb-10" aria-labelledby="video-course-title">
-        <h2 id="video-course-title" className="mb-4 text-xl font-black text-white">분야별 학습 시작</h2>
-        <div className="grid gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 md:grid-cols-2 xl:grid-cols-5">
-          {courseCards.map((course, index) => (
+        <h2 id="video-course-title" className="mb-4 text-xl font-black text-ink">분야별 학습 시작</h2>
+        <div className="grid gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 md:grid-cols-2 xl:grid-cols-5">
+          {courseCards.map((course) => (
             <Link key={course.path} to={course.path} className="group flex min-h-52 flex-col bg-panel p-5 transition hover:bg-card">
-              <span className="text-xs font-bold text-cyan">{String(index + 1).padStart(2, '0')}</span>
-              <h3 className="mt-4 text-lg font-black leading-7 text-white">{course.eyebrow}</h3>
+              <h3 className="text-lg font-black leading-7 text-ink">{videoNav.find((item) => item.to === course.path)?.label || course.title}</h3>
               <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted">{course.description}</p>
-              <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold text-cyan">시작하기 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+              <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold text-accent">시작하기 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
             </Link>
           ))}
         </div>

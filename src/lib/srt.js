@@ -1,0 +1,3 @@
+export const clock = (seconds, mark = ',') => { const ms = Math.max(0, Math.round(seconds * 1000)); const part = (value, size = 2) => String(value).padStart(size, '0'); return `${part(Math.floor(ms / 3600000))}:${part(Math.floor(ms / 60000) % 60)}:${part(Math.floor(ms / 1000) % 60)}${mark}${part(ms % 1000, 3)}`; };
+export const toSrt = (rows) => `${rows.filter((row) => row.text.trim() && row.start != null && row.end > row.start).map((row, i) => `${i + 1}\r\n${clock(row.start)} --> ${clock(row.end)}\r\n${row.text.trim()}`).join('\r\n\r\n')}\r\n`;
+export const splitLines = (text) => text.split('\n').map((line) => line.trim()).filter(Boolean).map((line) => ({ text: line, start: null, end: null }));

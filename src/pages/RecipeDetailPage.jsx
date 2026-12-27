@@ -36,7 +36,7 @@ export default function RecipeDetailPage() {
       <DetailSection title="자주 막히는 부분"><DetailList items={recipe.blockers} /></DetailSection>
       <DetailSection title="해결 방법"><DetailList items={recipe.solutions} /></DetailSection>
       <DetailSection title="복붙 프롬프트">
-        <pre className="max-h-72 overflow-auto rounded-lg border border-white/10 bg-base p-4 text-xs leading-6 text-slate-200"><code>{recipe.prompt}</code></pre>
+        <pre className="max-h-72 overflow-auto rounded-lg border border-ink/10 bg-canvas p-4 text-xs leading-6 text-ink"><code>{recipe.prompt}</code></pre>
         <CopyButton text={recipe.prompt} className="mt-4" />
       </DetailSection>
       <DetailSection title="마무리 체크리스트"><DetailList items={recipe.checklist} /></DetailSection>

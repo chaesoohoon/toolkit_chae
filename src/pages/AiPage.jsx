@@ -27,15 +27,10 @@ export default function AiPage() {
   return (
     <div className="page-shell">
       <PageMeta title="AI 활용" />
-      <SectionTitle
-        eyebrow="AI Tools"
+      <SectionTitle as="h1"
         title="AI 활용 꿀팁"
-        description="ChatGPT부터 Flow, Gemini, NotebookLM, Gamma, Canva까지 수업에서 활용한 AI 작업법을 상황별로 정리했습니다. 툴 이름보다 중요한 건 언제 어떤 순서로 써야 하는지입니다."
+        description="ChatGPT부터 Flow, Gemini, Gemini Notebook, Gamma, Canva까지 수업에서 활용한 AI 작업법을 상황별로 정리했습니다. 툴 이름보다 중요한 건 언제 어떤 순서로 써야 하는지입니다."
       />
-      <div className="mb-6 flex flex-wrap gap-2">
-        <Badge variant="lime">최근 검토 2026.07</Badge>
-        <Badge variant="cyan">추천 자료 표시</Badge>
-      </div>
       <div className="space-y-4">
         <SearchBar value={query} onChange={setQuery} placeholder="Flow, 캐릭터, 카드뉴스, 상세페이지, 포트폴리오, 면접 검색" />
         <FilterTabs items={aiTipCategories} active={category} onChange={setCategory} />

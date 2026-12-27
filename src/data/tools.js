@@ -1,3 +1,4 @@
+import { toolTips } from './aiNow.js';
 import { additionalTools } from './toolAdditions.js';
 
 // AI tool data schema:
@@ -82,12 +83,12 @@ export const tools = [
   },
   {
     id: 'notebooklm',
-    name: 'NotebookLM',
+    name: 'Gemini Notebook',
     icon: '📚',
     category: 'AI 자료정리',
     difficulty: '초급',
     pricing: '무료',
-    program: 'NotebookLM',
+    program: 'Gemini Notebook',
     tags: ['수업복습', 'PDF', '요약'],
     updatedAt: '2026.05',
     featured: true,
@@ -615,7 +616,7 @@ const toolUrlById = {
   'figma-ai': 'https://www.figma.com',
   clipchamp: 'https://clipchamp.com',
   elevenlabs: 'https://elevenlabs.io',
-  runway: 'https://runwayml.com',
+  runway: 'https://runway.com',
   pika: 'https://pika.art',
   kling: 'https://klingai.com',
 };
@@ -704,4 +705,22 @@ if (notebooklm) {
   notebooklm.cautions = notebooklm.studentMistakes;
   notebooklm.relatedRecipes = ['notebooklm-study-pack'];
   notebooklm.relatedRecipeId = 'notebooklm-study-pack';
+}
+
+// 검색에서 한글 이름과 옛 이름으로도 찾을 수 있게 한다.
+const aliasById = {
+  chatgpt: ['챗GPT', '챗지피티', '지피티'], gemini: ['제미나이', '나노 바나나'], notebooklm: ['NotebookLM', '노트북LM', '제미나이 노트북', '제미니 노트북'], claude: ['클로드'], flow: ['플로우', '구글 플로우'], canva: ['캔바'], 'adobe-firefly': ['파이어플라이', '포토샵 AI'], perplexity: ['퍼플렉시티'], gamma: ['감마'], runway: ['런웨이'], kling: ['클링'], suno: ['수노'], elevenlabs: ['일레븐랩스'], vrew: ['브루'], capcut: ['캡컷'], 'premiere-pro': ['프리미어', '프리미어 프로'], 'after-effects': ['애프터이펙트', '애펙', '에펙'], github: ['깃허브', '깃헙'], vercel: ['버셀', '버쎌'], codex: ['코덱스'], 'google-ai-studio': ['구글 AI 스튜디오', 'AI 스튜디오'], 'obs-studio': ['오비에스', '화면 녹화'],
+};
+for (const tool of tools) {
+  tool.aliases = aliasById[tool.id] || [];
+  const now = toolTips.find((item) => item.id === tool.id);
+  if (now) {
+    tool.now = now; // 공식 페이지에서 확인한 꿀팁과 주의할 점
+    tool.reviewedAt = '2026.12';
+  }
+}
+
+if (notebooklm) {
+  notebooklm.summary = '내가 넣은 PDF, 문서, 웹사이트만 보고 답하고 복습 자료를 만드는 AI입니다. 2026년 7월에 NotebookLM에서 이름이 바뀌었습니다.';
+  notebooklm.tags = [...new Set(['NotebookLM', ...notebooklm.tags])];
 }

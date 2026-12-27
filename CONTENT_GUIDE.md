@@ -110,3 +110,33 @@ src/data/sites.js의 기존 항목을 복제한다.
 5. npm run validate:data로 중복 ID와 관련 링크를 확인한다.
 6. npm run build를 실행한다.
 7. 외부 도구의 최신 기능과 요금은 공식 사이트에서 다시 확인한다.
+
+## 수업 따라 하기 추가하기
+
+src/data/lessonsPhotoshop.js 같은 파일에 아래 모양으로 한 덩어리를 넣는다.
+
+```js
+{
+  id: 'ps-my-lesson', program: 'Photoshop', field: '포토샵', order: 8,
+  title: '실습 이름', result: '다 만들면 생기는 것', minutes: 20, level: '왕초보',
+  summary: '무엇을 왜 하는지 두 문장',
+  ready: ['준비물'],
+  steps: [
+    { t: '사진을 열어요', do: ['행동 하나', '행동 둘'], menu: ['파일', '열기'], keys: ['Ctrl+O'],
+      layers: [{ n: '레이어 1', on: true }, { n: '배경' }], why: '하는 까닭', stuck: '안 될 때 볼 것' },
+  ],
+  check: ['다 됐는지 확인할 것'],
+  more: ['관련 팁 id'],
+}
+```
+
+- layers는 위에 있는 레이어부터 적는다. on은 지금 고른 레이어, clip은 클리핑, mask는 마스크, off는 눈을 끈 레이어, lock은 잠긴 레이어다.
+- keys의 단축키 뜻은 src/data/cheats.js의 표에서 자동으로 붙는다. 표에 없으면 extraMeaning에 적는다.
+- 영상 실습은 timeline에 { f: '15', v: '바닥', ease: true }처럼 키프레임을 적는다.
+- 저장한 뒤 npm run validate:data로 빠진 칸이 없는지 확인한다.
+
+## 해결 카드, 사전, 단축키 추가하기
+
+- 해결 카드는 src/data/fixes.js. q에는 수강생이 실제로 하는 말을, a에는 확인할 순서를 세 개까지 적는다. top: true면 첫 화면에도 나온다.
+- 사전은 src/data/words.js, 단축키와 크기 표는 src/data/cheats.js에 있다.
+

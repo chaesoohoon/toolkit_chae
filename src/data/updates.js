@@ -1,5 +1,14 @@
 // Recent updates shown on the home page.
 export const updates = [
+  { id: 'u-2612-labs', title: '만져 보는 연습 11개와 단축키 연습', type: '수업', status: '신규', date: '2026.12.27', reviewedAt: '2026.12', href: '/practice' },
+  { id: 'u-2612-make', title: '과제에 바로 쓰는 도구 5개: 사진 크기, 카드뉴스, 자막, 색, 인쇄', type: '도구', status: '신규', date: '2026.12.27', reviewedAt: '2026.12', href: '/make' },
+  { id: 'u-2612-guide', title: '클로드와 챗GPT 활용법 12가지', type: 'AI', status: '신규', date: '2026.12.27', reviewedAt: '2026.12', href: '/claude-chatgpt' },
+  { id: 'u-2612-agents', title: 'AI 비서 5개 비교: 듀엣, 닷츠, 뮤즈, 피클, 제미나이', type: 'AI', status: '신규', date: '2026.12.27', reviewedAt: '2026.12', href: '/ai-agents' },
+  { id: 'u-2612-lessons', title: '수업 따라 하기 실습 24개와 단계 체크, 한 단계씩 보기', type: '수업', status: '신규', date: '2026.12.27', reviewedAt: '2026.12', href: '/class' },
+  { id: 'u-2612-ai', title: 'AI 최신 정보와 도구 17개 꿀팁, 잘 부탁하는 법 12가지', type: 'AI', status: '신규', date: '2026.12.27', reviewedAt: '2026.12', href: '/ai-now' },
+  { id: 'u-2612-fix', title: '증상으로 찾는 해결 카드 38개', type: '막혔을 때', status: '신규', date: '2026.12.27', reviewedAt: '2026.12', href: '/fix' },
+  { id: 'u-2612-cheat', title: '단축키와 작업 크기 한 장 표, 쉬운 말 사전 65개', type: '수업', status: '신규', date: '2026.12.27', reviewedAt: '2026.12', href: '/cheatsheet' },
+  { id: 'u-2612-web', title: '바이브 코딩 필드 가이드의 과제 6개와 프롬프트 작업실 합치기', type: '웹', status: '업데이트', date: '2026.12.27', reviewedAt: '2026.12', href: '/projects' },
   {
     id: 'u-video-curriculum',
     title: 'OBS·AI 숏폼·시네마틱·가상 영화 티저·마케팅 학습 체계 추가',
@@ -47,7 +56,7 @@ export const updates = [
   },
   {
     id: 'u-notebooklm',
-    title: 'NotebookLM 복습 자료·퀴즈·오버뷰·슬라이드 활용 업데이트',
+    title: 'Gemini Notebook 복습 자료·퀴즈·오버뷰·슬라이드 활용 업데이트',
     type: 'AI 활용',
     status: '업데이트',
     date: '2026.07.12',

@@ -1,22 +1,23 @@
+@import './fonts/pretendardvariable-dynamic-subset.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
-  font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", Inter, system-ui, sans-serif;
-  background: #07101c;
-  --color-base: #07101c;
-  --color-panel: #0c1726;
-  --color-card: #111d2e;
-  --color-accent: #60a5fa;
-  --color-mint: #5eead4;
-  --color-violet: #a78bfa;
-  --color-text: #f8fafc;
-  --color-muted: #9aa9bc;
-  --color-border: rgba(255, 255, 255, 0.1);
+  color-scheme: light;
+  font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  background: #f7f8f3;
+  --color-canvas: #f7f8f3;
+  --color-panel: #fcfcf8;
+  --color-card: #ffffff;
+  --color-accent: #456722;
+  --color-lime: #c9f451;
+  --color-violet: #5f48a0;
+  --color-text: #222620;
+  --color-muted: #565e52;
+  --color-border: #dcded4;
   --radius: 8px;
-  --shadow: 0 16px 40px rgba(2, 8, 23, 0.28);
+  --shadow: 0 12px 30px rgba(34, 38, 32, 0.1);
 }
 
 * {
@@ -28,9 +29,11 @@ html {
 }
 
 body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
   margin: 0;
   min-width: 320px;
-  background: linear-gradient(180deg, rgba(96, 165, 250, 0.055), transparent 420px), var(--color-base);
+  background: var(--color-canvas);
   color: var(--color-text);
   line-height: 1.6;
 }
@@ -56,13 +59,13 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid rgba(96, 165, 250, 0.75);
+  outline: 3px solid #48731d;
   outline-offset: 3px;
 }
 
 ::selection {
-  background: rgba(96, 165, 250, 0.36);
-  color: #fff;
+  background: #c9f451;
+  color: #222620;
 }
 
 @layer components {
@@ -75,55 +78,55 @@ button {
   }
 
   .card {
-    @apply rounded-lg border border-white/10 bg-card/80 shadow-glow transition duration-200 hover:-translate-y-0.5 hover:border-blue-300/35 hover:bg-card;
+    @apply rounded-lg border border-ink/10 bg-card/80 shadow-glow transition duration-200 hover:-translate-y-0.5 hover:border-accent/35 hover:bg-card;
   }
 
   .badge {
-    @apply inline-flex min-h-7 items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-bold leading-none;
+    @apply inline-flex min-h-7 items-center gap-1 rounded-full border px-2.5 py-1 text-[13px] font-semibold leading-none;
   }
 
   .btn-primary {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-blue-300/30 bg-blue-500 px-4 py-2.5 text-sm font-bold text-white shadow-glow transition hover:bg-blue-400 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-accent/30 bg-lime px-4 py-2.5 text-[15px] font-bold text-ink shadow-glow transition hover:bg-limedeep focus:outline-none disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-outline {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.035] px-4 py-2.5 text-sm font-bold text-slate-100 transition hover:border-blue-300/45 hover:bg-blue-400/10 hover:text-blue-200 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-ink/15 bg-ink/[0.035] px-4 py-2.5 text-[15px] font-bold text-ink transition hover:border-accent/45 hover:bg-lime/10 hover:text-accent focus:outline-none disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-quiet {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-400 transition hover:bg-white/[0.05] hover:text-white;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-muted transition hover:bg-ink/[0.05] hover:text-ink;
   }
 
   .btn-state {
-    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.035] px-3 py-2 text-xs font-bold text-slate-300 transition hover:border-blue-300/35 hover:text-white;
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-ink/10 bg-ink/[0.035] px-3 py-2 text-sm font-bold text-soft transition hover:border-accent/35 hover:text-ink;
   }
 
   .btn-state-active {
-    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-blue-300/40 bg-blue-400/10 px-3 py-2 text-xs font-bold text-blue-200 transition hover:bg-blue-400/15;
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-accent/40 bg-lime/10 px-3 py-2 text-sm font-bold text-accent transition hover:bg-lime/15;
   }
 
   .text-gradient {
-    @apply text-blue-300;
+    @apply text-accent;
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-extrabold uppercase text-blue-300;
+    @apply inline-flex items-center gap-2 text-xs font-extrabold uppercase text-accent;
     letter-spacing: 0;
   }
 
   .page-hero {
-    @apply max-w-4xl border-b border-white/10 pb-12 pt-4 md:pb-16;
+    @apply max-w-4xl border-b border-ink/10 pb-12 pt-4 md:pb-16;
   }
 
   .page-hero h1,
   .page-heading h1 {
-    @apply mt-5 text-4xl font-extrabold leading-[1.2] text-white sm:text-5xl md:text-6xl;
+    @apply mt-5 text-4xl font-extrabold leading-[1.2] text-ink sm:text-5xl md:text-6xl;
     letter-spacing: 0;
   }
 
   .page-hero > p:last-of-type,
   .page-heading > p:last-of-type {
-    @apply mt-5 max-w-3xl text-base leading-8 text-slate-300 md:text-lg;
+    @apply mt-5 max-w-3xl text-base leading-8 text-soft md:text-lg;
   }
 
   .page-heading {
@@ -135,11 +138,11 @@ button {
   }
 
   .contact-band {
-    @apply rounded-lg border border-blue-300/20 bg-panel shadow-glow;
+    @apply rounded-lg border border-accent/20 bg-panel shadow-glow;
   }
 
   .workflow-grid {
-    @apply grid gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-7;
+    @apply grid gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-7;
   }
 
   .workflow-grid li {
@@ -147,36 +150,36 @@ button {
   }
 
   .workflow-grid li span {
-    @apply text-xs font-bold text-blue-300;
+    @apply text-xs font-bold text-accent;
   }
 
   .workflow-grid li strong {
-    @apply text-sm leading-6 text-white;
+    @apply text-sm leading-6 text-ink;
   }
 
   .step-card {
-    @apply flex gap-4 rounded-lg border border-white/10 bg-card/70 p-5;
+    @apply flex gap-4 rounded-lg border border-ink/10 bg-card/70 p-5;
   }
 
   .step-number {
-    @apply grid h-8 w-8 shrink-0 place-items-center rounded-full border border-blue-300/30 bg-blue-400/10 text-xs font-bold text-blue-200;
+    @apply grid h-8 w-8 shrink-0 place-items-center rounded-full border border-accent/30 bg-lime/10 text-xs font-bold text-accent;
   }
 
   .detail-step {
-    @apply relative grid grid-cols-[32px_1fr] gap-4 pb-6 text-sm leading-7 text-slate-300;
+    @apply relative grid grid-cols-[32px_1fr] gap-4 pb-6 text-base leading-8 text-soft;
   }
 
   .detail-step:not(:last-child)::before {
     content: '';
-    @apply absolute bottom-0 left-[15px] top-8 w-px bg-white/10;
+    @apply absolute bottom-0 left-[15px] top-8 w-px bg-ink/10;
   }
 
   .detail-step-number {
-    @apply grid h-8 w-8 place-items-center rounded-full border border-blue-300/30 bg-blue-400/10 text-xs font-bold text-blue-200;
+    @apply grid h-8 w-8 place-items-center rounded-full border border-accent/30 bg-lime/10 text-xs font-bold text-accent;
   }
 
   .detail-link-list {
-    @apply divide-y divide-white/10;
+    @apply divide-y divide-ink/10;
   }
 
   .detail-link-list a {
@@ -184,37 +187,37 @@ button {
   }
 
   .detail-link-list strong {
-    @apply block text-sm text-white transition;
+    @apply block text-base text-ink transition;
   }
 
   .detail-link-list span {
-    @apply mt-1 block text-sm leading-6 text-slate-400;
+    @apply mt-1 block text-[15px] leading-7 text-muted;
   }
 
   .detail-link-list a:hover strong {
-    @apply text-blue-300;
+    @apply text-accent;
   }
 
   .form-panel {
-    @apply rounded-lg border border-white/10 bg-card/80 p-5 shadow-glow md:p-8;
+    @apply rounded-lg border border-ink/10 bg-card/80 p-5 shadow-glow md:p-8;
   }
 
   .field-label {
-    @apply block text-sm font-bold text-slate-200;
+    @apply block text-sm font-bold text-ink;
   }
 
   .field-label > span {
-    @apply text-blue-300;
+    @apply text-accent;
   }
 
   .field-label small {
-    @apply ml-1 font-normal text-slate-500;
+    @apply ml-1 font-normal text-faint;
   }
 
   .field-label input,
   .field-label select,
   .field-label textarea {
-    @apply mt-2 w-full rounded-lg border border-white/10 bg-base/70 px-3.5 py-3 text-sm font-normal text-white outline-none transition placeholder:text-slate-600 focus:border-blue-300/55 focus:ring-2 focus:ring-blue-300/15;
+    @apply mt-2 w-full rounded-lg border border-ink/10 bg-canvas/70 px-3.5 py-3 text-sm font-normal text-ink outline-none transition placeholder:text-faint focus:border-accent/55 focus:ring-2 focus:ring-accent/15;
   }
 
   .field-label textarea {
@@ -222,47 +225,47 @@ button {
   }
 
   .field-label [aria-invalid="true"] {
-    @apply border-rose-300/60;
+    @apply border-danger/60;
   }
 
   .field-error {
-    @apply mt-2 text-xs font-semibold leading-5 text-rose-300;
+    @apply mt-2 text-xs font-semibold leading-5 text-danger;
   }
 
   .form-notice {
-    @apply mt-5 rounded-lg border border-blue-300/20 bg-blue-400/[0.08] p-4 text-sm leading-7 text-slate-200;
+    @apply mt-5 rounded-lg border border-accent/20 bg-lime/[0.08] p-4 text-sm leading-7 text-ink;
   }
 
   .info-panel {
-    @apply rounded-lg border border-white/10 bg-panel p-5;
+    @apply rounded-lg border border-ink/10 bg-panel p-5;
   }
 
   .contact-type {
-    @apply min-h-12 rounded-lg border border-white/10 bg-white/[0.025] px-4 py-3 text-left text-sm font-bold text-slate-300 transition hover:border-blue-300/35 hover:text-white;
+    @apply min-h-12 rounded-lg border border-ink/10 bg-ink/[0.025] px-4 py-3 text-left text-sm font-bold text-soft transition hover:border-accent/35 hover:text-ink;
   }
 
   .contact-type-active {
-    @apply border-blue-300/50 bg-blue-400/10 text-blue-200;
+    @apply border-accent/50 bg-lime/10 text-accent;
   }
 
   .segment {
-    @apply inline-flex min-h-10 items-center gap-2 rounded-md px-3 py-2 text-sm font-bold text-slate-400;
+    @apply inline-flex min-h-10 items-center gap-2 rounded-md px-3 py-2 text-sm font-bold text-muted;
   }
 
   .segment-active {
-    @apply inline-flex min-h-10 items-center gap-2 rounded-md bg-blue-500 px-3 py-2 text-sm font-bold text-white;
+    @apply inline-flex min-h-10 items-center gap-2 rounded-md bg-lime px-3 py-2 text-sm font-bold text-ink;
   }
 
   .empty-panel {
-    @apply rounded-lg border border-dashed border-white/15 bg-white/[0.025] p-8 text-center;
+    @apply rounded-lg border border-dashed border-ink/15 bg-ink/[0.025] p-8 text-center;
   }
 
   .filter-select {
-    @apply text-xs font-bold text-slate-400;
+    @apply text-xs font-bold text-muted;
   }
 
   .filter-select select {
-    @apply mt-2 min-h-11 w-full rounded-lg border border-white/10 bg-base px-3 text-sm font-semibold text-white outline-none focus:border-blue-300/50;
+    @apply mt-2 min-h-11 w-full rounded-lg border border-ink/10 bg-canvas px-3 text-sm font-semibold text-ink outline-none focus:border-accent/50;
   }
 
   .filter-check {
@@ -270,33 +273,9 @@ button {
   }
 
   .filter-check input {
-    @apply h-5 w-5 rounded border-white/20 bg-base text-blue-500;
+    @apply h-5 w-5 rounded border-ink/20 bg-canvas text-accent;
   }
 
-  .home-hero {
-    @apply min-h-[calc(100svh-104px)] border-b border-white/10 pb-10 pt-12 sm:pt-16 lg:min-h-[660px] lg:pt-20;
-  }
-
-  .home-hero h1 {
-    @apply mt-5 text-5xl font-extrabold leading-[1.12] text-white sm:text-6xl lg:text-7xl;
-    letter-spacing: 0;
-  }
-
-  .program-strip {
-    @apply mt-14 flex flex-wrap gap-x-6 gap-y-3 border-y border-white/10 py-5 text-xs font-bold text-slate-500 md:mt-20;
-  }
-
-  .program-strip span {
-    @apply whitespace-nowrap;
-  }
-}
-
-.site-backdrop {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background: linear-gradient(90deg, rgba(96, 165, 250, 0.025), transparent 35%, rgba(94, 234, 212, 0.018));
 }
 
 .site-header {
@@ -304,7 +283,7 @@ button {
   inset: 0 0 auto;
   z-index: 50;
   border-bottom: 1px solid var(--color-border);
-  background: rgba(7, 16, 28, 0.92);
+  background: rgba(250, 251, 247, 0.97);
   backdrop-filter: blur(18px);
 }
 
@@ -322,10 +301,10 @@ button {
   width: 2.5rem;
   flex-shrink: 0;
   place-items: center;
-  border: 1px solid rgba(96, 165, 250, 0.3);
+  border: 0;
   border-radius: var(--radius);
-  background: rgba(96, 165, 250, 0.1);
-  color: #93c5fd;
+  background: #222620;
+  color: #c9f451;
 }
 
 .nav-link {
@@ -335,7 +314,7 @@ button {
   gap: 0.35rem;
   border-radius: 6px;
   padding: 0.5rem 0.7rem;
-  color: #aab6c6;
+  color: #4b5247;
   font-size: 0.82rem;
   font-weight: 700;
   transition: color 160ms, background 160ms;
@@ -343,17 +322,17 @@ button {
 
 .nav-link:hover,
 .nav-link-active {
-  background: rgba(255, 255, 255, 0.055);
-  color: #fff;
+  background: #edf0e5;
+  color: #1a2113;
 }
 
 .nav-link-active {
-  color: #93c5fd;
+  color: #456722;
 }
 
 .nav-more[open] > summary {
-  background: rgba(255, 255, 255, 0.055);
-  color: #fff;
+  background: #edf0e5;
+  color: #1a2113;
 }
 
 .nav-menu {
@@ -364,7 +343,7 @@ button {
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  background: #0c1726;
+  background: #fcfcf8;
   padding: 0.45rem;
   box-shadow: var(--shadow);
 }
@@ -376,21 +355,21 @@ button {
   gap: 0.5rem;
   border-radius: 6px;
   padding: 0.55rem 0.7rem;
-  color: #cbd5e1;
+  color: #3d443a;
   font-size: 0.85rem;
   font-weight: 650;
 }
 
 .nav-menu-link:hover {
-  background: rgba(96, 165, 250, 0.09);
-  color: #fff;
+  background: #edf0e5;
+  color: #1a2113;
 }
 
 .mobile-menu {
   max-height: calc(100vh - 72px);
   overflow-y: auto;
   border-top: 1px solid var(--color-border);
-  background: #07101c;
+  background: #f7f8f3;
   padding: 1rem;
   box-shadow: var(--shadow);
 }
@@ -405,8 +384,8 @@ button {
   gap: 0.5rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.035);
-  color: #cbd5e1;
+  background: #ffffff;
+  color: #3d443a;
   font-size: 0.8rem;
   font-weight: 700;
   transition: border-color 160ms, color 160ms, background 160ms;
@@ -418,18 +397,18 @@ button {
 
 .icon-button:hover,
 .search-trigger:hover {
-  border-color: rgba(96, 165, 250, 0.4);
-  background: rgba(96, 165, 250, 0.08);
-  color: #fff;
+  border-color: #9cae84;
+  background: #edf4df;
+  color: #1a2113;
 }
 
 .search-trigger kbd {
   align-items: center;
   gap: 0.15rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #dfe2d8;
   border-radius: 4px;
   padding: 0.15rem 0.35rem;
-  color: #94a3b8;
+  color: #565e52;
   font-size: 0.65rem;
 }
 
@@ -440,7 +419,7 @@ button {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  background: rgba(2, 8, 23, 0.78);
+  background: rgba(28, 34, 28, 0.5);
   padding: 10vh 1rem 1rem;
   backdrop-filter: blur(8px);
 }
@@ -448,10 +427,10 @@ button {
 .search-dialog {
   width: min(720px, 100%);
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border: 1px solid #cbd2c3;
   border-radius: var(--radius);
-  background: #0c1726;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.46);
+  background: #fcfcf8;
+  box-shadow: 0 20px 70px rgba(10, 18, 15, 0.16);
 }
 
 .search-result {
@@ -465,16 +444,16 @@ button {
 
 .search-result:hover,
 .search-result:focus-visible {
-  background: rgba(96, 165, 250, 0.08);
+  background: #edf4df;
 }
 
 .search-result-type {
   min-width: 72px;
-  border: 1px solid rgba(96, 165, 250, 0.24);
+  border: 1px solid #cfd9bd;
   border-radius: 999px;
-  background: rgba(96, 165, 250, 0.08);
+  background: #edf4df;
   padding: 0.22rem 0.45rem;
-  color: #93c5fd;
+  color: #456722;
   text-align: center;
   font-size: 0.68rem;
   font-weight: 800;
@@ -483,23 +462,23 @@ button {
 .site-footer {
   position: relative;
   border-top: 1px solid var(--color-border);
-  background: #081321;
+  background: #f0f2ea;
 }
 
 .footer-title {
-  color: #f8fafc;
+  color: #222620;
   font-size: 0.8rem;
   font-weight: 800;
 }
 
 .footer-link {
   width: fit-content;
-  color: #94a3b8;
+  color: #565e52;
   font-size: 0.82rem;
 }
 
 .footer-link:hover {
-  color: #bfdbfe;
+  color: #456722;
 }
 
 .skip-link {
@@ -510,17 +489,13 @@ button {
   border-radius: 6px;
   background: #fff;
   padding: 0.65rem 1rem;
-  color: #07101c;
+  color: #222620;
   font-size: 0.85rem;
   font-weight: 800;
 }
 
 .skip-link:focus {
   top: 0.75rem;
-}
-
-.hero-atmosphere {
-  display: none;
 }
 
 @media (max-width: 420px) {

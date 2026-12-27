@@ -93,11 +93,11 @@ export const recipeAdditions = [
   }),
   makeRecipe({
     id: 'notebooklm-study-pack',
-    title: 'NotebookLM으로 수업 복습 자료 만들기',
+    title: 'Gemini Notebook으로 수업 복습 자료 만들기',
     icon: 'NL',
     category: '수업 요약',
     result: '출처 기반 요약·퀴즈·오디오·슬라이드 복습 묶음',
-    tools: ['NotebookLM'],
+    tools: ['Gemini Notebook'],
     estimatedTime: '35분',
     summary: '수업 PDF와 웹 자료를 추가해 핵심 내용, 실수 포인트, 퀴즈, 오디오 복습 자료, 슬라이드 자료로 확장합니다.',
     steps: ['수업 PDF, 문서, 참고 웹사이트를 출처로 추가합니다.', '핵심 내용과 실수 포인트를 출처와 함께 요약합니다.', '시험 전 체크리스트와 퀴즈·플래시카드를 만듭니다.', '오디오 또는 비디오 오버뷰를 생성합니다.', '마인드맵과 인포그래픽으로 관계를 확인합니다.', '슬라이드 덱을 만들고 내용과 출처를 검토합니다.', '공유 범위와 포함된 자료를 확인한 뒤 전달합니다.'],

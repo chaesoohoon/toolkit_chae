@@ -6,10 +6,19 @@ AI, 그래픽디자인, 영상 제작, 바이브코딩을 수업과 실무 결�
 
 ## 주요 기능
 
+- 수업 따라 하기: 실습 24개, 단계 체크와 이어서 하기, 한 단계씩 크게 보기, 레이어 패널 그림, 인쇄
+- 만져 보기: 브라우저에서 원리를 익히는 연습 11개, 진짜 키보드로 푸는 단축키 연습
+- 바로 쓰는 도구: 사진 크기 맞추기, 카드뉴스, 자막(SRT), 색 뽑기, 인쇄 크기 계산
+- 실습 단계마다 누를 곳 그림, 교실 화면에 띄우는 수업 화면(타이머 포함)
+- 클로드와 챗GPT 활용법 12가지, AI 비서 5개 비교
+- 막혔을 때: 증상으로 찾는 해결 카드 38개
+- AI 최신 정보와 꿀팁: 공식 안내를 읽고 정리한 변경 소식, 도구별 꿀팁, 부탁하는 법
+- 프롬프트 만들기: 빈칸을 채우면 완성되는 부탁 글, 자동 저장
+- 단축키와 크기 한 장 표(Windows, Mac), 쉬운 말 사전 65개, 웹 만들기 과제 6개
 - AI·그래픽디자인·영상·바이브코딩 분야별 학습
 - OBS Studio 48개 복습 카드와 녹화·오디오·문제 해결 레시피
 - AI 숏폼, 촬영 없는 영상, 시네마틱 영상, 오리지널 가상 영화 티저, 숏폼 마케팅 과정
-- Vrew 12단계, NotebookLM 복습 묶음, YouTube 채널·업로드·성과 흐름
+- Vrew 12단계, Gemini Notebook 복습 묶음, YouTube 채널·업로드·성과 흐름
 - Google AI Studio·GitHub·Vercel·Codex 바이브코딩 경로
 - 도구·팁·프롬프트·레시피·사이트·자료실 통합 검색
 - Ctrl+K / Cmd+K 검색과 상세 필터
@@ -47,6 +56,14 @@ npm run preview
 ## 주요 라우트
 
 - /: 홈
+- /class, /class/:id: 수업 따라 하기 목록과 실습
+- /fix: 막혔을 때
+- /ai-now: AI 최신 정보와 꿀팁
+- /prompt-maker: 프롬프트 만들기
+- /cheatsheet: 단축키와 크기 표
+- /words: 쉬운 말 사전
+- /projects, /projects/:id: 웹 만들기 과제
+- /library: 전체 자료(예전 첫 화면의 내용)
 - /ai: AI 활용
 - /graphic: 그래픽디자인
 - /video: 영상 제작
@@ -73,6 +90,9 @@ npm run preview
 운영자가 따라 할 수 있는 자세한 방법은 CONTENT_GUIDE.md에 있다.
 
 - 기본 데이터: src/data
+- 수업 실습: src/data/lessonsPhotoshop.js, lessonsIllustrator.js, lessonsOther.js
+- 해결 카드: src/data/fixes.js, 사전: src/data/words.js, 단축키와 크기: src/data/cheats.js
+- AI 최신 정보: src/data/aiNow.js
 - 새 도구 묶음: src/data/toolAdditions.js
 - 새 그래픽 팁: src/data/graphicTipAdditions.js
 - 새 영상 팁: src/data/videoTipAdditions.js

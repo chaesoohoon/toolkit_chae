@@ -83,7 +83,7 @@ export const sites = [
   }),
   site({
     id: 'notebooklm-site',
-    name: 'NotebookLM',
+    name: 'Gemini Notebook',
     categories: ['AI 생성형'],
     url: 'https://notebooklm.google.com',
     pricing: '무료',
